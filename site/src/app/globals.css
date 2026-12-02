@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/* OPS design tokens: "Asphalt & Signal". One palette, one type system, used on every page. */
+@theme {
+  --color-asphalt: #151a20;
+  --color-asphalt-2: #1d242c;
+  --color-concrete: #eef0ef;
+  --color-slab: #ffffff;
+  --color-steel: #5d6873;
+  --color-steel-light: #9aa5af;
+  --color-kerb: #d5d9db;
+  --color-kerb-dark: #2b333c;
+  --color-signal: #e2601b;
+  --color-signal-ink: #b6470c;
+  --color-marking: #f2c230;
+
+  --font-display: var(--font-barlow), "Arial Narrow", Arial, sans-serif;
+  --font-sans: var(--font-source), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Menlo, Consolas, monospace;
+
+  --radius-sm: 2px;
+  --radius: 4px;
+
+  --ease-road: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-concrete);
+    color: var(--color-asphalt);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-marking);
+    color: var(--color-asphalt);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Gutter shared by every section */
+  .shell {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  @media (min-width: 1024px) {
+    .shell {
+      padding-left: max(72px, env(safe-area-inset-left, 0px));
+      padding-right: max(40px, env(safe-area-inset-right, 0px));
+    }
+  }
+  .chainage {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .centre-line {
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--color-marking) 0 18px,
+      transparent 18px 34px
+    );
+  }
+  .dash-rule {
+    height: 4px;
+    background: repeating-linear-gradient(
+      90deg,
+      currentColor 0 24px,
+      transparent 24px 40px
+    );
+  }
+  .photo {
+    filter: saturate(0.9) contrast(1.04);
+  }
+  .prose-ops p + p {
+    margin-top: 1rem;
+  }
+}

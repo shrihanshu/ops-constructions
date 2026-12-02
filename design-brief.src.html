@@ -1,0 +1,334 @@
+<title>OPS Constructions Website Brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single long road. A dashed centre line runs down the left with chainage markers (Km 0+000 ...) for each phase. */
+:root{
+  --asphalt:#151A20;      /* ink, headings, dark bands */
+  --concrete:#EEF0EF;     /* page ground */
+  --slab:#FFFFFF;         /* raised surfaces */
+  --steel:#5D6873;        /* secondary text */
+  --kerb:#D5D9DB;         /* hairlines */
+  --signal:#E2601B;       /* work-zone orange, used sparingly */
+  --signal-ink:#B6470C;   /* orange text on light */
+  --marking:#F2C230;      /* road-marking yellow, centre line only */
+  --display:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:4px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --asphalt:#E9ECEE;--concrete:#12161B;--slab:#1A2027;--steel:#9AA5AF;--kerb:#2B333C;--signal:#F07432;--signal-ink:#F48A4F;--marking:#E5B526;color-scheme:dark}}
+:root[data-theme="dark"]{--asphalt:#E9ECEE;--concrete:#12161B;--slab:#1A2027;--steel:#9AA5AF;--kerb:#2B333C;--signal:#F07432;--signal-ink:#F48A4F;--marking:#E5B526;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--concrete);color:var(--asphalt);font:17px/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto;position:relative;padding-block:24px 80px}
+.road{position:absolute;left:0;top:0;bottom:0;width:2px;background:repeating-linear-gradient(to bottom,var(--marking) 0 18px,transparent 18px 34px)}
+main{padding-left:40px}
+@media (max-width:640px){.road{display:none}main{padding-left:0}}
+h1,h2,h3{font-family:var(--display);line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:700}
+h3{font-size:1.3rem;font-weight:600}
+p{margin:0;max-width:66ch}
+a{color:var(--signal-ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.ch{font:500 .78rem/1 var(--mono);letter-spacing:.06em;color:var(--steel);text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.ch b{color:var(--signal-ink);font-weight:500}
+section{padding-block:56px;border-top:1px solid var(--kerb);display:grid;gap:22px;position:relative}
+section::before{content:"";position:absolute;left:-46px;top:60px;width:14px;height:14px;border-radius:50%;background:var(--concrete);border:3px solid var(--signal)}
+@media (max-width:640px){section::before{display:none}}
+.lede{font-size:1.2rem;color:var(--steel)}
+.small{font-size:.92rem;color:var(--steel)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--slab);border:1px solid var(--kerb);border-radius:var(--r);padding:20px;display:grid;gap:10px;align-content:start;min-width:0}
+.tag{font:500 .72rem/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:5px 7px;border:1px solid var(--kerb);border-radius:2px;color:var(--steel);justify-self:start}
+.tag.hot{border-color:var(--signal);color:var(--signal-ink)}
+ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.tbl{overflow-x:auto;border:1px solid var(--kerb);border-radius:var(--r);background:var(--slab)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.93rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--kerb);vertical-align:top}
+th{font:500 .72rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--steel)}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.hero{display:grid;gap:18px;padding-block:28px 48px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font:400 .85rem/1.4 var(--mono);color:var(--steel)}
+.shot{border:1px solid var(--kerb);border-radius:var(--r);overflow:hidden;background:var(--slab);display:grid;min-width:0}
+.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.shot .cap{padding:16px 18px;display:grid;gap:8px}
+.shot .cap h3 a{color:inherit;text-decoration:none}
+.shot .cap h3 a:hover{text-decoration:underline}
+.score{font:600 .8rem/1 var(--mono);color:var(--signal-ink)}
+.photo{margin:0;display:grid;gap:6px;min-width:0}
+.photo img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r);display:block;filter:saturate(.92) contrast(1.04)}
+.photo figcaption{font-size:.8rem;color:var(--steel);line-height:1.4}
+.photo figcaption a{color:inherit}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.sw div{border:1px solid var(--kerb);border-radius:var(--r);overflow:hidden;background:var(--slab)}
+.sw i{display:block;height:74px}
+.sw span{display:block;padding:10px 12px;font:400 .8rem/1.45 var(--mono);color:var(--steel)}
+.sw span b{display:block;font:600 .95rem/1.3 var(--body);color:var(--asphalt)}
+.spec{display:grid;gap:14px;background:var(--slab);border:1px solid var(--kerb);border-radius:var(--r);padding:22px}
+.spec .d{font:700 2.6rem/1 var(--display)}
+.spec .m{font:500 1rem/1.4 var(--mono)}
+.wf{display:grid;gap:6px}
+.wf div{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;padding:12px 14px;background:var(--slab);border:1px solid var(--kerb);border-radius:var(--r)}
+.wf div.dark{background:#151A20;color:#EEF0EF;border-color:#151A20}
+.wf div.dark .k{color:#F2C230}
+.wf .k{font:500 .75rem/1.2 var(--mono);color:var(--signal-ink);text-transform:uppercase;letter-spacing:.05em}
+.wf .big{min-height:120px}
+@media (max-width:520px){.wf div{grid-template-columns:1fr;gap:4px}}
+.tree{font:400 .9rem/1.8 var(--mono);background:var(--slab);border:1px solid var(--kerb);border-radius:var(--r);padding:18px 20px;overflow-x:auto;white-space:pre;margin:0}
+.steps{counter-reset:s;display:grid;gap:10px;padding:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;background:var(--slab);border:1px solid var(--kerb);border-radius:var(--r);padding:14px 16px}
+.steps li::before{content:counter(s,decimal-leading-zero);font:600 .9rem/1.5 var(--mono);color:var(--signal-ink)}
+.q{display:grid;gap:10px;padding:0;list-style:none;counter-reset:q}
+.q li{counter-increment:q;padding:14px 16px 14px 52px;position:relative;background:var(--slab);border:1px solid var(--kerb);border-radius:var(--r)}
+.q li::before{content:"Q" counter(q);position:absolute;left:14px;top:15px;font:600 .8rem/1.4 var(--mono);color:var(--signal-ink)}
+.callout{border-left:3px solid var(--signal);background:var(--slab);padding:16px 18px;border-radius:0 var(--r) var(--r) 0}
+.dashes{height:6px;background:repeating-linear-gradient(90deg,var(--asphalt) 0 26px,transparent 26px 44px);opacity:.85;max-width:220px}
+@media (prefers-reduced-motion:no-preference){.shot img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.shot:hover img{transform:scale(1.02)}}
+</style>
+
+<div class="wrap">
+<div class="road" aria-hidden="true"></div>
+<main>
+
+<header class="hero">
+  <div class="ch"><b>Km 0+000</b> Pre-build brief · Phases 1 to 3 and 4 to 8 plan</div>
+  <h1>OPS Constructions website brief</h1>
+  <p class="lede">Research, design direction, photography plan, sitemap and build plan for a road-infrastructure website. Nothing is coded yet. Every fact about the company on this page comes from your office signboard; everything else is marked as a question for you.</p>
+  <div class="meta"><span>Proprietor: Anurag Singh</span><span>GSTIN 09PWFPS9264E1ZM</span><span>Gomti Nagar Extension, Lucknow 226010</span><span>Prepared 1 Dec 2026</span></div>
+  <div class="dashes" aria-hidden="true"></div>
+</header>
+
+<!-- ========== PHASE 1 ========== -->
+<section id="research">
+  <div class="ch"><b>Km 1+000</b> Phase 1 · Industry research</div>
+  <h2>17 sites checked, 15 read in full</h2>
+  <p>I verified each official domain before reading it. Three of the names you listed could not be matched cleanly, which matters because one of them may not be the company you meant.</p>
+  <div class="grid g3">
+    <div class="card"><span class="tag">Matched</span><h3>RKC Infrastructure</h3><p class="small">The site analysed is R K Chavan Infrastructure, Pune (rkcipl.com). A separate rkcinfra.com exists but refused automated reads. Tell me if you meant a different RKC.</p></div>
+    <div class="card"><span class="tag">Matched</span><h3>AB Infrazone, PJB Engineers</h3><p class="small">Both found and read: abinfrazone.com and pjbengineers.com.</p></div>
+    <div class="card"><span class="tag hot">Not analysed</span><h3>CEG</h3><p class="small">CEG is a highway design consultancy, not a contractor. Its old domain now redirects to an unrelated technology blog, so there was no site to study.</p></div>
+  </div>
+  <div class="tbl">
+  <table>
+    <thead><tr><th>Company</th><th>Site</th><th>Hero</th><th>How projects are shown</th><th>Premium feel</th></tr></thead>
+    <tbody>
+      <tr><td>R K Chavan Infra (RKC)</td><td><a href="https://rkcipl.com/" target="_blank" rel="noopener">rkcipl.com</a></td><td>Aerial interchange, one-line thesis, "Start your project"</td><td>Cards with client, location, value, status; filters; project register table</td><td class="n">8/10</td></tr>
+      <tr><td>H.G. Infra Engineering</td><td><a href="https://www.hginfra.com/" target="_blank" rel="noopener">hginfra.com</a></td><td>Headline + two CTAs</td><td>Card grid with length and mode (HAM/EPC); 4-stat block</td><td class="n">7/10</td></tr>
+      <tr><td>PJB Engineers</td><td><a href="https://pjbengineers.com/" target="_blank" rel="noopener">pjbengineers.com</a></td><td>Year founded, headline, two CTAs</td><td>Sector filter chips, cards with location, client logo strip</td><td class="n">7/10</td></tr>
+      <tr><td>STRABAG (Austria)</td><td><a href="https://www.strabag.com/" target="_blank" rel="noopener">strabag.com</a></td><td>Single photo, short thesis</td><td>Editorial story cards, credited photography</td><td class="n">7/10</td></tr>
+      <tr><td>L&amp;T Construction</td><td><a href="https://www.lntecc.com/" target="_blank" rel="noopener">lntecc.com</a></td><td>Project slider</td><td>Image + title cards, India/Global tabs</td><td class="n">6/10</td></tr>
+      <tr><td>L&amp;T Corporate</td><td><a href="https://www.larsentoubro.com/" target="_blank" rel="noopener">larsentoubro.com</a></td><td>Rotating editorial banners</td><td>Pushed to sub-sites</td><td class="n">7/10</td></tr>
+      <tr><td>IRB Infrastructure</td><td><a href="https://www.irb.co.in/home/" target="_blank" rel="noopener">irb.co.in</a></td><td>Drone shot, text headline</td><td>Data table: client, state, lane-km, cost, status</td><td class="n">6/10</td></tr>
+      <tr><td>G R Infraprojects</td><td><a href="https://www.grinfra.com/" target="_blank" rel="noopener">grinfra.com</a></td><td>Slogan slider</td><td>PDF downloads, awards grid</td><td class="n">6/10</td></tr>
+      <tr><td>VINCI Construction</td><td><a href="https://vinci-construction.com/" target="_blank" rel="noopener">vinci-construction.com</a></td><td>Short menu, key figures</td><td>Little project proof</td><td class="n">6/10</td></tr>
+      <tr><td>Dilip Buildcon</td><td><a href="https://dilipbuildcon.com/" target="_blank" rel="noopener">dilipbuildcon.com</a></td><td>Text claim</td><td>India map with values per state; but lorem ipsum and typos live</td><td class="n">5/10</td></tr>
+      <tr><td>KNR Constructions</td><td><a href="https://knrcl.com/" target="_blank" rel="noopener">knrcl.com</a></td><td>Photo slider</td><td>Image-only category cards</td><td class="n">3/10</td></tr>
+      <tr><td>Ashoka Buildcon</td><td><a href="https://www.ashokabuildcon.com/" target="_blank" rel="noopener">ashokabuildcon.com</a></td><td>Tagline slider</td><td>Plain HTML tables, no images</td><td class="n">3/10</td></tr>
+      <tr><td>AB Infrazone</td><td><a href="https://www.abinfrazone.com/" target="_blank" rel="noopener">abinfrazone.com</a></td><td>Generic "Discover more" slides</td><td>Stock-style cards, dead links, one photo reused for five directors</td><td class="n">3/10</td></tr>
+      <tr><td>PNC Infratech</td><td><a href="https://www.pncinfratech.com/" target="_blank" rel="noopener">pncinfratech.com</a></td><td>Image strip, no headline</td><td>Category labels only; marketplace badges</td><td class="n">2/10</td></tr>
+      <tr><td>Afcons, Kiewit, Ferrovial</td><td colspan="4">Blocked automated reading (redirect or 403). Not scored.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">Scores are my judgement of credibility and polish, not traffic or revenue. Fonts and colours below come from each site's raw HTML; hero and navigation notes come from reading the page text.</p>
+</section>
+
+<!-- ========== TOP 5 ========== -->
+<section id="top5">
+  <div class="ch"><b>Km 2+000</b> Phase 1 · The best five</div>
+  <h2>What the best five get right</h2>
+  <p>Homepage screenshots taken today at 1440 px wide. The pattern across all five: one strong real photograph, one plain sentence, and projects shown as evidence with facts, not adjectives.</p>
+  <div class="grid g2">
+    <article class="shot"><img src="{{s1}}" alt="RKC homepage: aerial photo of a highway interchange with a thin headline" loading="lazy"><div class="cap"><span class="score">01 · 8/10</span><h3><a href="https://rkcipl.com/" target="_blank" rel="noopener">R K Chavan Infrastructure</a></h3><p class="small">Best project system in the set: every card carries client, location, value and status, with Ongoing/Completed filters and a full register table. Archivo + IBM Plex Mono, deep navy #05263C with a red-orange CTA. <b>Take:</b> the project data model and the monospace "label" voice. <b>Avoid:</b> its length; it runs to a dozen sections.</p></div></article>
+    <article class="shot"><img src="{{s2}}" alt="H.G. Infra homepage" loading="lazy"><div class="cap"><span class="score">02 · 7/10</span><h3><a href="https://www.hginfra.com/" target="_blank" rel="noopener">H.G. Infra Engineering</a></h3><p class="small">Scope-first project cards ("4-lane, 33.6 km, HAM"), real site photos, and a four-number stat block that a client reads in two seconds. Manrope, blue #2873AC with orange #FFA12B. <b>Take:</b> lead every project with length, lanes and contract mode.</p></div></article>
+    <article class="shot"><img src="{{s3}}" alt="PJB Engineers homepage" loading="lazy"><div class="cap"><span class="score">03 · 7/10</span><h3><a href="https://pjbengineers.com/" target="_blank" rel="noopener">PJB Engineers</a></h3><p class="small">Clean, modern layout; sector filter chips; a "trusted by" client strip; real photos named after actual sites. Dark aerial hero with one yellow button; Plus Jakarta Sans. <b>Take:</b> the filter chips and client strip. <b>Avoid:</b> a free webmail address on the contact page; use a domain email.</p></div></article>
+    <article class="shot"><img src="{{s4}}" alt="STRABAG homepage" loading="lazy"><div class="cap"><span class="score">04 · 7/10</span><h3><a href="https://www.strabag.com/" target="_blank" rel="noopener">STRABAG (international benchmark)</a></h3><p class="small">Editorial confidence: few words, credited photographers, workers and machinery shown in honest working light. Single strong red #D72622. <b>Take:</b> photo credits as a trust signal and restraint with colour. <b>Avoid:</b> as the screenshot shows, a full-screen cookie wall hides the hero on first visit. Ours will be a small bar, or none if we use no tracking cookies.</p></div></article>
+    <article class="shot"><img src="{{s5}}" alt="L&amp;T Construction homepage" loading="lazy"><div class="cap"><span class="score">05 · 6/10</span><h3><a href="https://www.lntecc.com/" target="_blank" rel="noopener">L&amp;T Construction</a></h3><p class="small">Large real project photography and a clear sector taxonomy. Navy #134377. <b>Take:</b> sector-led navigation. <b>Avoid:</b> about 40 menu links, name-only project cards, and a warning pop-up over the hero on arrival.</p></div></article>
+    <div class="card"><span class="tag hot">Lessons from the weak sites</span><ul class="small">
+      <li>Placeholder text and typo'd numbers live on a listed company's site (Dilip Buildcon) destroy trust faster than a plain design.</li>
+      <li>Stock photos presented as "our projects" (AB Infrazone) are easy to spot. We label every stock image as representative and keep it out of the Projects page.</li>
+      <li>Marketplace badges and template footers (PNC, Ashoka) make a firm look smaller than it is.</li>
+      <li>Investor-style data tables (IRB, Ashoka) are credible with procurement teams. We keep a table view as an option beside the cards.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ========== PHASE 2 ========== -->
+<section id="direction">
+  <div class="ch"><b>Km 3+000</b> Phase 2 · Visual direction</div>
+  <h2>Direction: "Asphalt &amp; Signal"</h2>
+  <p>Of the four directions you listed, I recommend combining two: asphalt charcoal and concrete off-white as the base, with one work-zone orange as the only accent. Dark navy with orange is what HG Infra, RKC and half the sector already use, so navy would make OPS look like everyone else. A near-black asphalt with a concrete ground reads as the material itself. Orange comes from the colour of highway work-zone signs and is used only for actions, status and the chainage markers. This page is built in that direction, in both light and dark.</p>
+  <div class="sw">
+    <div><i style="background:#151A20"></i><span><b>Asphalt</b>#151A20 · text, dark bands</span></div>
+    <div><i style="background:#EEF0EF"></i><span><b>Concrete</b>#EEF0EF · page ground</span></div>
+    <div><i style="background:#5D6873"></i><span><b>Steel</b>#5D6873 · secondary text</span></div>
+    <div><i style="background:#D5D9DB"></i><span><b>Kerb</b>#D5D9DB · hairlines</span></div>
+    <div><i style="background:#E2601B"></i><span><b>Signal orange</b>#E2601B · actions only</span></div>
+    <div><i style="background:#F2C230"></i><span><b>Marking yellow</b>#F2C230 · centre line only</span></div>
+  </div>
+  <div class="grid g3">
+    <div class="spec"><span class="tag">Display</span><span class="d">Barlow Semi Condensed</span><p class="small">Barlow was drawn from California highway signs and number plates, so it carries the road's own lettering. Semi Condensed fits long project names on one line.</p></div>
+    <div class="spec"><span class="tag">Body</span><span style="font:400 1.4rem/1.3 var(--body)">Source Sans 3</span><p class="small">Neutral, highly legible at small sizes on cheap Android screens, full Devanagari-friendly fallback stack. Good for long service descriptions.</p></div>
+    <div class="spec"><span class="tag">Data</span><span class="m">Km 12+450 · 7.0 m · DBM 50</span><p class="small">JetBrains Mono for chainage, widths, layer specs and dates. Engineers read this as a drawing, which is the point.</p></div>
+  </div>
+  <div class="callout"><b>Signature element:</b> the dashed centre line with chainage markers running down the left of this page. On the site it becomes a scroll indicator: each section is a "chainage" (Km 0+000 Home, Km 1+000 Capabilities...), and project pages show the actual chainage and length of the stretch built. It is subject-specific, costs almost nothing to load, and no competitor uses it.</div>
+  <div class="grid g2">
+    <div class="card"><span class="tag">Rules</span><ul class="small">
+      <li>4 px radius everywhere. Cards only for projects, machinery and forms; sections are flat.</li>
+      <li>Photos: one treatment for all (slight desaturation, +4% contrast, 3:2 or 16:9 only).</li>
+      <li>Motion: 400 ms fade-and-rise on first view, one easing curve, nothing on loop. Respects reduced-motion.</li>
+      <li>Spacing on an 8 px scale; sections 96 px desktop, 56 px mobile.</li>
+    </ul></div>
+    <div class="card"><span class="tag hot">Not used</span><ul class="small">
+      <li>Gradients, glass panels, cartoon or AI images, parallax stacks.</li>
+      <li>Stat counters that animate from zero (several competitors ship them showing "0+").</li>
+      <li>Carousels in the hero. One photograph, chosen well.</li>
+    </ul></div>
+  </div>
+  <div class="callout"><b>Logo note.</b> Your current logo shows a city skyline of buildings, which reads as a residential builder, the opposite of the brief. I suggest keeping the "OPS CONSTRUCTIONS" wordmark and replacing the skyline with a simple road mark (for example, a carriageway with a dashed centre line). This is your call; see question 8.</div>
+</section>
+
+<!-- ========== PHASE 3 ========== -->
+<section id="photos">
+  <div class="ch"><b>Km 4+000</b> Phase 3 · Real photography</div>
+  <h2>Photography plan</h2>
+  <p>Every image below is a real photograph from Wikimedia Commons, with licence and author checked. They are candidates for hero, service and machinery sections only. None would appear on the Projects page or be captioned as OPS work.</p>
+  <div class="grid g3">
+    <figure class="photo"><img src="{{p1}}" alt="Aerial view of an expressway interchange and bridge over a pond" loading="lazy"><figcaption>Raipur–Vizag Expressway interchange, Jami. Saiphani02, CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_interchange_of_Raipur_Vizag_expressway_at_Jami_village.jpg" target="_blank" rel="noopener">Source</a> · Hero candidate</figcaption></figure>
+    <figure class="photo"><img src="{{p2}}" alt="Agra–Lucknow Expressway carriageway" loading="lazy"><figcaption>Agra–Lucknow Expressway. HarshY17, CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Agra-Lucknow_Expressway_00D2E99F-74F0-4EAF-924A-BA7AFD5C1EA9.jpg" target="_blank" rel="noopener">Source</a> · Uttar Pradesh context</figcaption></figure>
+    <figure class="photo"><img src="{{p7}}" alt="Aerial view of the Delhi–Gurgaon Expressway" loading="lazy"><figcaption>Delhi–Gurgaon Expressway, aerial. Biswarup Ganguly, CC BY 3.0. <a href="https://commons.wikimedia.org/wiki/File:Delhi-Gurgaon_Expressway_-_Aerial_View_-_New_Delhi_2016-08-04_5808.JPG" target="_blank" rel="noopener">Source</a></figcaption></figure>
+    <figure class="photo"><img src="{{p3}}" alt="Asphalt paver and tandem roller laying a road surface" loading="lazy"><figcaption>Vögele paver and asphalt roller. Peulle, CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:V%C3%B6gele_Super_1303-3i_paver_and_asphalt_roller_(1).jpg" target="_blank" rel="noopener">Source</a> · Asphalt paving</figcaption></figure>
+    <figure class="photo"><img src="{{p4}}" alt="Ride-on roller compactor on fresh asphalt" loading="lazy"><figcaption>Ride-on roller compactor. Marc-Lautenbacher, CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Ride-on_roller_compactor,_an_equipment_for_asphalt_pavement,_Canada.jpg" target="_blank" rel="noopener">Source</a></figcaption></figure>
+    <figure class="photo"><img src="{{p5}}" alt="Motor grader and roller working on a road base" loading="lazy"><figcaption>Grader and roller on a road base. Krzysztof Popławski, CC BY 4.0. <a href="https://commons.wikimedia.org/wiki/File:Budowa_Velostrady_nr_6_-_odcinek_Katowice_Bryn%C3%B3w_-_Katowice_Bryn%C3%B3w,_wyr%C3%B3wnywarka_oraz_walec_podczas_pracy.jpg" target="_blank" rel="noopener">Source</a></figcaption></figure>
+    <figure class="photo"><img src="{{p6}}" alt="Road construction workers in India" loading="lazy"><figcaption>Road construction workers, Rimbick, India. ShivaShankara, CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Road_construction_workers,_Rimbick,_India.jpg" target="_blank" rel="noopener">Source</a></figcaption></figure>
+    <figure class="photo"><img src="{{p8}}" alt="Expressway bridge over the Yamuna" loading="lazy"><figcaption>Yamuna bridge, Agra–Lucknow Expressway. Mehar, CC BY-SA 2.0. <a href="https://commons.wikimedia.org/wiki/File:Yamuna-Bridge01_Agra_Lucknow_Expressway_(33171316182).jpg" target="_blank" rel="noopener">Source</a> · Bridge works</figcaption></figure>
+    <figure class="photo"><img src="{{p9}}" alt="Fresh road marking being applied" loading="lazy"><figcaption>Road marking. Matti Blume, CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Road_marking_(LRM_20231117_122637).jpg" target="_blank" rel="noopener">Source</a> · Marking and safety</figcaption></figure>
+  </div>
+  <div class="grid g2">
+    <div class="card"><span class="tag">Sourcing rules</span><ul class="small">
+      <li>Order of preference: your own site photos, then a commissioned shoot, then Commons/Unsplash/Pexels.</li>
+      <li>Prefer Indian roads: left-hand traffic, Indian markings and machinery. Several Commons machinery shots above are European and would be swapped once we have yours.</li>
+      <li>CC BY and CC BY-SA need the author and licence credited; I'll put a small credit on each image and a Photo credits page.</li>
+      <li>Stock images carry a "Representative image" note wherever they sit beside company text.</li>
+    </ul></div>
+    <div class="card"><span class="tag hot">Biggest quality lever</span><p class="small">One day on an active OPS site with a photographer and a drone gives more credibility than any design choice. Shot list: paver and roller in action at golden hour, a finished stretch from 60 m altitude, engineers checking levels, the machinery line-up in your yard, crew in PPE, before/after of a rehabilitated road. I can write the full shoot brief once you confirm a site.</p></div>
+  </div>
+</section>
+
+<!-- ========== PHASE 4 ========== -->
+<section id="sitemap">
+  <div class="ch"><b>Km 5+000</b> Phase 4 · Sitemap</div>
+  <h2>Sitemap</h2>
+  <pre class="tree">/                     Home
+/about                About Us (vision, values, leadership, capabilities)
+/services             Services overview
+  /services/[slug]    one page per service you confirm (up to 9)
+/projects             Portfolio, filter: All · Ongoing · Completed · by service
+  /projects/[slug]    Project detail (facts strip, gallery, scope, chainage)
+/machinery            Machinery &amp; Equipment (owned fleet only)
+/quality-safety       Quality &amp; Safety
+/contact              Contact (form, WhatsApp, map, GSTIN)
+/photo-credits        Image licences
+/privacy              Privacy notice (needed because the form collects data)</pre>
+  <p class="small">Service sub-pages are worth it for search: someone in Lucknow searching "road widening contractor" lands on a page about exactly that. Pages for services you don't do are simply not built.</p>
+</section>
+
+<section id="wireframe">
+  <div class="ch"><b>Km 6+000</b> Phase 4 · Homepage wireframe</div>
+  <h2>Homepage, top to bottom</h2>
+  <div class="wf">
+    <div><span class="k">Nav</span><span>Wordmark · Services · Projects · Machinery · Quality &amp; Safety · About · <b>Call / WhatsApp</b> button. Sticky, shrinks after 80 px.</span></div>
+    <div class="dark big"><span class="k">Ch 0+000 Hero</span><span>One full-width photograph (ideally your own aerial). Headline about building roads in Uttar Pradesh, one line of support, two buttons: "View projects", "Request a quote". No slider.</span></div>
+    <div><span class="k">Intro</span><span>Two-column: who OPS is in three sentences + verified facts strip (only figures you confirm, e.g. years active, lane-km, districts).</span></div>
+    <div><span class="k">Capabilities</span><span>The road cross-section, drawn: subgrade, GSB, WMM, DBM, BC, marking. Each layer links to the service that builds it. This is the one illustrated moment, as a technical drawing, not a cartoon.</span></div>
+    <div><span class="k">Projects</span><span>Three featured project cards: photo, name, location, client, length, status chip. "All projects" link.</span></div>
+    <div><span class="k">Services</span><span>Grid of confirmed services, icon + one line each.</span></div>
+    <div><span class="k">Machinery</span><span>Horizontal strip of owned machines with count and model.</span></div>
+    <div><span class="k">Why OPS</span><span>Four reasons, each backed by something checkable (own fleet, local team, specs followed).</span></div>
+    <div><span class="k">Quality</span><span>Short commitment + link to Quality &amp; Safety page. Only standards you actually follow.</span></div>
+    <div><span class="k">Process</span><span>Survey → Estimate → Mobilise → Execute → QC tests → Handover. A real sequence, so numbered.</span></div>
+    <div class="dark"><span class="k">CTA</span><span>"Have a road to build?" Phone, WhatsApp, form link.</span></div>
+    <div><span class="k">Footer</span><span>Address, phone, email, GSTIN, sitemap links, photo credits.</span></div>
+  </div>
+</section>
+
+<section id="pages">
+  <div class="ch"><b>Km 7+000</b> Phase 4 · Page contents</div>
+  <h2>What each page holds</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Projects</h3><p class="small">Fields per project: name, location, client, category, scope, status, start and completion dates, length/chainage, photos, description. Filter chips plus an optional table view for tender committees. Empty fields are hidden, never filled with guesses.</p></div>
+    <div class="card"><h3>Machinery</h3><p class="small">Card per machine type: photo of your unit, make and model, quantity owned, key spec (e.g. paving width, operating weight). Hired equipment is not listed as owned.</p></div>
+    <div class="card"><h3>Quality &amp; Safety</h3><p class="small">How you test (core cutting, compaction, bitumen content), site safety practice, traffic management, environment. Certifications section appears only if you hold any.</p></div>
+    <div class="card"><h3>About</h3><p class="small">Story, vision and mission in your words, values, proprietor profile with photo, engineering team, capabilities.</p></div>
+    <div class="card"><h3>Services</h3><p class="small">Per service: what it is, typical specs, machinery used, related projects. Up to nine from your list.</p></div>
+    <div class="card"><h3>Contact</h3><p class="small">Phone 8787015586 (click to call), WhatsApp with a pre-filled message, email, address, Google Maps link, and a form that emails you and replies to the sender.</p></div>
+  </div>
+</section>
+
+<!-- ========== PHASE 6 ========== -->
+<section id="build">
+  <div class="ch"><b>Km 8+000</b> Phases 5 to 8 · Development plan</div>
+  <h2>How it will be built</h2>
+  <div class="grid g2">
+    <div class="card"><span class="tag">Stack</span><ul class="small">
+      <li>Next.js (App Router) + React + TypeScript, statically generated, so pages load fast on mobile data.</li>
+      <li>Tailwind CSS with the tokens above as the theme; no ad-hoc colours.</li>
+      <li>Framer Motion for the one reveal pattern and page transitions; Lucide icons.</li>
+      <li>Projects, services and machinery kept as typed data files, so adding a project is one entry, not a redesign.</li>
+      <li>next/image for AVIF/WebP and responsive sizes.</li>
+      <li>Contact form through a server action that emails you (Resend or your mail provider), with spam protection.</li>
+      <li>Hosting on Vercel or similar, with your own domain.</li>
+    </ul></div>
+    <div class="card"><span class="tag">SEO, speed, access</span><ul class="small">
+      <li>Per-page titles and descriptions, Open Graph images, sitemap.xml, robots.txt.</li>
+      <li>Structured data: GeneralContractor with address, phone and GSTIN; per-project pages as rich results.</li>
+      <li>Local search: Lucknow and UP service-area pages, linked Google Business Profile.</li>
+      <li>Targets: Lighthouse 90+ on mobile, under 2.5 s LCP on 4G.</li>
+      <li>WCAG AA contrast in both themes, keyboard navigation, alt text on every photo.</li>
+    </ul></div>
+  </div>
+  <h3>Order of work</h3>
+  <ol class="steps">
+    <li><span><b>Done today:</b> research, top-five comparison, visual direction, palette and type, photography plan, sitemap, homepage wireframe.</span></li>
+    <li><span>You answer the questions below and send photos and project details.</span></li>
+    <li><span>Design the homepage at full fidelity in this direction; you review.</span></li>
+    <li><span>Build tokens and shared components (nav, footer, buttons, project card, section shell).</span></li>
+    <li><span>Build the remaining six pages from the same components.</span></li>
+    <li><span>Put in your photographs; stock only where gaps remain, labelled.</span></li>
+    <li><span>Test on phone, tablet, desktop; fix layout and speed.</span></li>
+    <li><span>SEO, metadata, structured data, form delivery test.</span></li>
+    <li><span>Final consistency audit across every page, then launch.</span></li>
+  </ol>
+</section>
+
+<!-- ========== QUESTIONS ========== -->
+<section id="questions">
+  <div class="ch"><b>Km 9+000</b> Needed from you</div>
+  <h2>Information I need before designing</h2>
+  <p>I won't invent any of these. Anything you leave blank stays off the site.</p>
+  <ol class="q">
+    <li><b>Domain and email.</b> Do you own a domain (e.g. opsconstructions.in)? Which business email should the site show?</li>
+    <li><b>Company basics.</b> What does "OPS" stand for, the year you started, and your service area (Lucknow, all of UP, other states)?</li>
+    <li><b>Services.</b> Which of the nine services in your brief do you actually carry out? Any I missed (e.g. CC roads, interlocking paver blocks, PMGSY works)?</li>
+    <li><b>Projects.</b> For each project you want shown: name, location, client (e.g. UP PWD, Nagar Nigam, LDA, private), scope, length, status, start/completion dates, whether the contract value can be shown, and photos.</li>
+    <li><b>Machinery.</b> Which machines do you own (type, make, model, quantity)? Photos of each?</li>
+    <li><b>Registrations.</b> Contractor registrations (e.g. UP PWD class), Udyam/MSME, ISO or any other certificates you hold, with copies.</li>
+    <li><b>Leadership.</b> A short profile and photo of Anurag Singh, and any engineers or managers to feature.</li>
+    <li><b>Logo.</b> Keep the current skyline logo, or allow a refresh to a road-based mark with the same wordmark?</li>
+    <li><b>WhatsApp.</b> Is 8787015586 also the WhatsApp number for enquiries?</li>
+    <li><b>Photos.</b> Do you have site photos or drone footage already? Would you do a one-day shoot on a current site?</li>
+    <li><b>Office location.</b> A Google Maps pin for the Laxmi Market office, and office hours.</li>
+    <li><b>Clients and references.</b> Any client you have written permission to name or show a logo for?</li>
+  </ol>
+</section>
+
+</main>
+</div>
