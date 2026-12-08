@@ -1,0 +1,540 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trip Ledger · OPS Constructions</title>
+<style>
+:root{--ink:#18283e;--muted:#586b80;--line:#dce3eb;--blue:#235ac1;--nav:#15283e;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f3f6fa;font-size:14px}*{box-sizing:border-box}body{margin:0}aside{width:214px;position:fixed;inset:0 auto 0 0;background:var(--nav);color:white;display:flex;flex-direction:column;padding:31px 16px}.brand{display:flex;align-items:center;gap:12px;margin:0 8px 44px}.brand-mark{display:grid;place-items:center;background:#a9cbff;color:#173d71;width:40px;height:42px;border-radius:10px;font-weight:850;font-size:25px}.brand strong{display:block;font-size:23px;letter-spacing:-1px}.brand small{color:#bad0e5;font-size:11px;letter-spacing:.08em}nav{display:grid;gap:6px}button,.btn{font:inherit;font-weight:600;cursor:pointer;color:var(--ink);background:white;border:1px solid #cbd5e1;padding:10px 15px;border-radius:7px;text-decoration:none}button:hover,.btn:hover{background:#eff4fc}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #6599ee;outline-offset:2px}nav button{display:flex;align-items:center;gap:12px;text-align:left;background:transparent;border:0;color:#cbd7e5;padding:13px}nav button:hover,nav button[aria-current=true]{background:#294461;color:white}nav button[aria-current=true]{box-shadow:inset 3px 0 #98c1ff}.icon{width:19px;height:19px;vertical-align:middle;flex:none}.store{margin-top:auto;padding:17px 10px 0;border-top:1px solid #37495c;font-size:12px;color:#d5e2ed}.dot{display:inline-block;width:7px;height:7px;background:#83d3ac;border-radius:50%;margin-right:8px}main{margin-left:214px;padding:0 clamp(20px,3.2vw,54px) 40px;max-width:1800px}.topline{min-height:63px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}.topline b{color:var(--ink)}.crumb{margin:0 9px;color:#96a4b4}.heading,.row,.panelhead,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.heading{margin:30px 0 23px}.actions{justify-content:flex-start;gap:8px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3vw,42px);letter-spacing:-.05em;font-weight:680}h2{font-size:19px;letter-spacing:-.035em}h3{font-size:16px}.primary{background:var(--blue);border-color:var(--blue);color:white}.primary:hover{background:#174baf}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card,article,.panel,dialog{border:1px solid var(--line);border-radius:12px;background:white;box-shadow:0 2px 5px #192b4210}.card{padding:18px}.metric-head{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:550}.symbol{display:grid;place-items:center;width:29px;height:29px;border-radius:8px;background:#e7efff;color:#375fa3}.card strong{display:block;font-size:clamp(22px,2.5vw,36px);letter-spacing:-.05em;margin:13px 0 5px;font-variant-numeric:tabular-nums}.card:first-child{background:#183856;color:white;border-color:#183856}.card:first-child .metric-head,.card:first-child small{color:#d3e4f1}.card:first-child .symbol{background:#315775;color:white}.card:nth-child(2) .symbol{background:#fff1dd;color:#936119}.card:nth-child(3) .symbol{background:#e4f3ed;color:#27745a}small,.sub{color:var(--muted);font-size:12px}.summary{display:grid;grid-template-columns:1.3fr 1fr;gap:15px;margin:20px 0}.panel,article{padding:20px}.panelhead{margin-bottom:18px}.barrow{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:12px;margin:17px 0 0;font-size:13px}.barrow b{min-width:90px;text-align:right;font-variant-numeric:tabular-nums}.track{height:10px;background:#eef2f7;border-radius:3px;overflow:hidden}.fill{height:100%;background:#729ada}.barrow:last-child .fill{background:#285ba3}.review{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:13px}.count,.tag{background:#f9eed7;color:#75531c;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:600}.link{color:var(--blue);background:none;border:0;padding:4px}.register{padding:0;overflow:hidden}.register .panelhead{padding:18px 20px;margin:0}.search{max-width:290px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}th,td{text-align:left;padding:14px 16px;border-top:1px solid var(--line)}th{font-size:11px;color:var(--muted);background:#f6f8fb;text-transform:uppercase;letter-spacing:.055em}td small{display:block;margin-top:4px}.num{text-align:right;font-variant-numeric:tabular-nums}.foot{padding:12px 20px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}details,summary{cursor:pointer}.details{padding:14px 20px;background:#fafbfd}.details p,article p{margin:10px 0;line-height:1.5}.details a{margin-right:10px}article{margin:12px 0}#content{margin-top:20px}#content>h2{margin:20px 0 10px}input,select{width:100%;min-width:0;padding:10px 12px;border:1px solid #c8d4e0;border-radius:7px;font:inherit;background:white;color:inherit}input:focus,select:focus{outline:2px solid #90b5ec}input[type=checkbox]{width:auto}dialog{width:min(640px,95vw);max-height:90vh;padding:24px;color:var(--ink)}dialog::backdrop{background:#0c203279}dialog .row{margin-bottom:20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:grid;gap:6px;font-size:13px;font-weight:550}#error{color:#a23528;margin:12px 0}a{color:var(--blue)}
+@media(max-width:1100px){aside{width:175px;padding-inline:10px}main{margin-left:175px}.metrics{gap:8px}.card{padding:13px}.metric-head{font-size:12px}.barrow{gap:6px}}
+@media(max-width:850px){aside{position:static;width:auto;padding:13px 18px 8px}.brand{margin:0 0 8px}.brand strong{font-size:18px}.brand small{font-size:10px}.brand-mark{width:34px;height:34px}.store{display:none}nav{display:flex;overflow:auto;gap:3px}nav button{white-space:nowrap;padding:9px;font-size:12px}nav .icon{width:15px}.metrics{grid-template-columns:repeat(2,1fr)}main{margin:0;padding-inline:16px}.topline{min-height:42px}.heading{margin:20px 0}.summary{grid-template-columns:1fr 1fr}.barrow{grid-template-columns:55px 1fr}.barrow b{grid-column:2}.card strong{margin-top:6px}}
+@media(max-width:600px){.summary,.grid{grid-template-columns:1fr}.summary{gap:10px}.barrow{grid-template-columns:55px 1fr auto}.barrow b{grid-column:auto}.search{max-width:100%}.heading{align-items:flex-start}.panel,article{padding:15px}.register{padding:0}.metric-head{gap:5px}.topline time{font-size:11px}.card{padding:11px}.symbol{width:24px;height:24px}}
+
+:root {
+  --ink:#20212b; --muted:#626573; --line:#e4e4ec; --blue:#5245af;
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  background:#f7f7fa; -webkit-font-smoothing:antialiased;
+}
+aside {
+  background:linear-gradient(155deg,#f0f0f6,#fafafa 82%); color:var(--ink);
+  border-right:1px solid #dedee6; padding-top:29px;
+}
+.brand-mark {
+  width:42px;height:42px;color:white;border-radius:13px;
+  background:linear-gradient(145deg,#77718f,#29283e);
+  box-shadow:inset 0 1px 1px #ffffff90,0 3px 7px #24243324;
+}
+.brand-mark svg {width:28px;height:28px}
+.brand small {color:var(--muted);font-weight:600;letter-spacing:.13em;font-size:9px}
+nav button {color:#474956;font-size:13px;border-radius:10px;font-weight:550}
+nav button:hover {background:#e9e9ef;color:var(--ink)}
+nav button[aria-current=true] {background:#e3dff5;color:#443681;box-shadow:none}
+.store {color:var(--muted);border-color:var(--line)} .dot{background:#428669}
+main {max-width:1740px;margin-right:auto} .topline{min-height:58px}
+.heading {
+  position:relative;isolation:isolate;overflow:hidden;min-height:146px;
+  background:linear-gradient(108deg,#f4f0ff 0%,#edeafb 46%,#d4d6ed 100%);
+  border:1px solid #dedbea;border-radius:23px;padding:25px clamp(18px,2.6vw,45px);
+  margin:24px 0 19px;
+}
+.heading::before {
+  content:"";position:absolute;z-index:-1;width:520px;height:270px;left:34%;top:-74px;
+  transform:rotate(-27deg);border-radius:50%;
+  background:repeating-radial-gradient(ellipse at 50% 55%,transparent 0 9px,#aca7c340 10px,#ffffffa1 11px,transparent 12px 14px);
+  mask-image:linear-gradient(95deg,transparent,#000 35%,#000 80%,transparent);
+}
+h1 {font-size:clamp(33px,3.6vw,56px);letter-spacing:-.064em;color:#262434;line-height:1.05}
+h2 {font-weight:650;font-size:20px}button,.btn{border-radius:100px;border-color:#dddde5;transition:background .16s,box-shadow .16s}
+.actions button {padding:11px 17px;box-shadow:0 2px 6px #2420360c}
+.actions button:not(.primary){background:#fffd;backdrop-filter:blur(12px)}
+.primary {background:#2d2b38;border-color:#2d2b38}.primary:hover{background:#494655}
+.metrics {gap:0;border:1px solid var(--line);border-radius:19px;background:white;overflow:hidden}
+.card,.card:first-child {background:transparent;color:var(--ink);border:0;border-radius:0;box-shadow:none;padding:19px clamp(12px,1.55vw,26px);position:relative}
+.card+.card::before {content:"";position:absolute;top:20px;bottom:20px;left:0;width:1px;background:var(--line)}
+.metric-head,.card:first-child .metric-head,.card:first-child small {color:var(--muted)}
+.symbol,.card:first-child .symbol{background:#e4f2e9;color:#39745b}
+.card:nth-child(3) .symbol{background:#ede9fb;color:#7158a7}
+.card:nth-child(4) .symbol{background:#e9effa;color:#4a6594}
+.card strong {font-weight:610;font-size:clamp(23px,2.5vw,39px)}
+.panel,article,dialog {border-radius:18px;box-shadow:0 3px 14px #25243705}
+.panelhead{margin-bottom:20px}.track{height:12px;border-radius:10px;background:#f0eff5}
+.fill {border-radius:10px;background:linear-gradient(90deg,#b0a9d3,#9187bc)}
+.barrow:last-child .fill{background:linear-gradient(90deg,#77709c,#575073)}
+.barrow{margin-top:20px}.count{background:#f1eff7;color:#5a4d7c}
+.search {background:#f4f4f7;border-color:transparent;border-radius:12px}
+th {background:#f7f7fa;color:#666572}.details{background:#fcfcfe;color:#615e71}
+dialog {padding:26px;box-shadow:0 24px 100px #25203630}
+dialog::backdrop{background:#25203345;backdrop-filter:blur(6px)}
+dialog .row button{width:32px;height:32px;padding:0;background:#f0eff4;border:0;font-size:19px}
+input,select {border-radius:10px;border-color:#d9d8e1}
+:focus-visible {outline-offset:3px}
+@media(max-width:850px){
+ aside{padding-top:13px;border-right:0;border-bottom:1px solid var(--line)}
+ nav button{padding:9px}.heading{min-height:120px}.card:nth-child(3)::before{display:none}
+ .card:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media(max-width:600px){
+ .heading{min-height:140px;gap:15px;padding:19px;flex-direction:column;align-items:flex-start;justify-content:center}
+ .heading::before{left:29%;opacity:.7}.actions button{padding:9px 14px}
+ .card,.card:first-child{padding:14px}.card strong{font-size:24px}
+ nav button .icon{display:none}.brand{margin-bottom:9px}
+ .register .panelhead{padding:16px}.register .search{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){button,.btn{transition:none}}
+.ai-panel{max-width:760px;margin:24px auto;background:linear-gradient(155deg,#faf8ff,#fff 55%);padding:clamp(20px,4vw,48px)}.ai-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:15px;background:#eae4fa;color:#5848a5;margin-bottom:18px}.ai-panel p,.ai-panel form,.ai-panel #aiReply{margin:16px 0;line-height:1.55}.ai-panel form{display:grid;gap:9px}.ai-panel form button{justify-self:end}.actions .icon{width:16px;height:16px}.card strong{font-size:clamp(19px,2vw,34px)}.topline{background:#f7f7fae8;backdrop-filter:blur(16px)}.heading{background:linear-gradient(115deg,#fcfbff,#eeecff 48%,#dcdef2)}nav button:last-child{margin-top:12px;background:#ece9f7;color:#4e4574}@media(max-width:850px){nav button:last-child{margin-top:0}}@media(max-width:600px){.card strong{font-size:clamp(17px,4.8vw,25px)}}
+.language-tools{display:flex;align-items:center;gap:12px}.language-tools select{width:auto;font-size:13px;padding:5px 8px}html[lang=hi] h1,html[lang=hi] h2{letter-spacing:0}html[lang=hi] nav button{line-height:1.5}@media(max-width:600px){.language-tools time{display:none}}.period-form{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:0 0 16px}.period-form label{min-width:140px}.period-form small{flex-basis:100%}.period-form select,.period-form input{width:auto;max-width:100%}@media(max-width:600px){.period-form label{min-width:0;flex:1 1 125px}}
+#invoiceBody p{margin:12px 0}.foot .btn{display:inline-block;margin-left:10px}@media print{body:has(#invoiceDialog[open])>*:not(#invoiceDialog){display:none!important}#invoiceDialog[open]{position:static;width:100%;max-width:none;max-height:none;border:0;box-shadow:none}#invoiceDialog .actions{display:none}#invoiceDialog::backdrop{background:none}}
+.number-entry{display:flex;align-items:end;gap:5px}.number-entry label{flex:1;min-width:0}.calc-launch{font-size:12px;padding:9px;color:var(--blue)}#calcDialog{width:min(345px,95vw)}#calcLabel{margin:14px 0 5px}.calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.calc-keys button{border-radius:8px}.calc-keys button:hover{background:#efecfa}#calcResult{display:block;min-height:34px;padding:7px 0;font-weight:600}#calcDialog .actions{margin-top:14px;justify-content:end}#calcUse:disabled{opacity:.45}
+.ops-logo{display:block;width:128px;height:auto;padding:8px;background:#19191b;border-radius:9px;print-color-adjust:exact;-webkit-print-color-adjust:exact}#invoiceDialog .ops-logo{margin-bottom:18px}@media(max-width:850px){aside .ops-logo{width:88px}}@media print{#invoiceDialog .ops-logo{width:32mm}}
+/* Graphite console, amber enamel and a raised carriageway based on the OPS mark. */
+:root{--ink:#292923;--muted:#645f55;--line:#dfdbd1;--blue:#90500d;background:#efede7}
+aside{background:linear-gradient(110deg,#353531,#222321 62%,#1b1c1b);border-right:1px solid #0e100f;box-shadow:3px 0 12px #322b2019}
+aside .brand{justify-content:center;margin-bottom:26px}aside .ops-logo{background:transparent;width:136px;padding:4px;filter:drop-shadow(0 3px 2px #0008)}
+nav button,nav button:last-child{color:#e8e5dc;background:transparent;border:1px solid transparent;border-radius:11px;gap:10px;padding:9px 8px}
+nav button:hover{background:#383a36;color:white}
+nav button[aria-current=true]{color:white;background:linear-gradient(#49483f,#35352e);border-color:#645d4c;box-shadow:inset 3px 0 #ffab36,inset 0 1px #ffffff19,0 3px 6px #0004}
+.nav-tile{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#fff9e9,#e8e2d5);box-shadow:inset 0 1px white,0 2px 1px #1118,0 3px 5px #0003}
+.nav-tile img{display:block;width:26px;height:26px;object-fit:contain;filter:drop-shadow(0 1px 1px #30241438)}
+.store{color:#dbd8ce;border-color:#484940}.topline{background:transparent}
+.heading{background:radial-gradient(ellipse at 65% 100%,#525448 0,transparent 65%),linear-gradient(110deg,#242623,#363831);border:1px solid #38392f;box-shadow:inset 0 1px #ffffff30,0 3px 0 #181b16,0 8px 18px #46372321;min-height:157px}
+.heading h1{color:#fff9e9;text-shadow:0 2px 2px #1117}
+.heading::before{width:108px;height:380px;top:-120px;left:51%;border-radius:3px;mask-image:none;transform:perspective(420px) rotateX(38deg) rotateZ(32deg);background:repeating-linear-gradient(0deg,#ffcf50 0 24px,transparent 24px 43px) center/5px 100% no-repeat,linear-gradient(90deg,#ff9b21 0 4%,#ddd5b4 4% 6%,#474943 6% 94%,#ddd5b4 94% 96%,#ff9b21 96%);box-shadow:3px 2px #565349,6px 5px #252720,11px 12px 14px #14171080}
+.heading .actions{z-index:1}.primary,.heading .primary{color:#282018;background:linear-gradient(#ffd477,#ffb238);border-color:#d09537;box-shadow:inset 0 1px #fff4c5,0 2px 0 #965a1e}
+.primary:hover,.heading .primary:hover{background:#ffc463}
+.metrics{border:0;border-radius:0;overflow:visible;background:transparent;gap:12px}
+.card,.card:first-child{border:1px solid #dad6ca;border-radius:16px;background:linear-gradient(155deg,#fffefa,#f4f1e9);box-shadow:inset 0 1px white,0 2px 0 #d5d0c3,0 5px 12px #352d2010}
+.card+.card::before{display:none}.card .symbol{box-shadow:inset 0 1px #fff9,0 2px 2px #483e2824}
+.panel,article,dialog{background:#fffefa;border-color:#ded9cd;box-shadow:inset 0 1px white,0 2px 0 #d8d2c7,0 6px 16px #483a2010}
+.fill{background:linear-gradient(#e6b977,#bf8945)}.barrow:last-child .fill{background:linear-gradient(#777c6e,#51574a)}.track{background:#e7e5dd;box-shadow:inset 0 1px 3px #443e3324}.count{color:#694612;background:#f5e7c9}
+.search,th,.details{background:#f7f5ee}.ai-panel{background:linear-gradient(150deg,#fff5df,#fffefa 60%)}.ai-mark{background:#f4e6c8;color:#805015}
+button:active:not(:disabled),.btn:active{transform:translateY(1px)}
+@media(max-width:850px){aside .brand{justify-content:flex-start;margin-bottom:5px}aside .ops-logo{width:75px}nav button,nav button:last-child{padding:6px}.nav-tile{width:26px;height:26px}.nav-tile img{width:21px;height:21px}.metrics{gap:9px}.heading::before{left:47%}}
+@media(max-width:600px){.heading::before{left:72%;opacity:.75}.heading{min-height:140px}.heading h1{z-index:1}}
+@media print{#invoiceDialog{box-shadow:none;background:white}}
+.metric-head .symbol{width:36px;height:36px;flex:none}.metric-head .symbol img{width:29px;height:29px;object-fit:contain}@media(max-width:600px){.metric-head .symbol{width:29px;height:29px}.metric-head .symbol img{width:24px;height:24px}}</style><aside><div class="brand"><img class="ops-logo" src="/ops-logo.png" alt="OPS Constructions"></div><nav id="nav" aria-label="Ledger navigation"></nav><div class="store"><span class="dot"></span>Local workspace</div></aside><main><div class="topline"><span>Workspace<span class="crumb">/</span><b id="crumb">Trip ledger</b></span><div class="language-tools"><a id="manageUsers" href="/users" hidden>Users / उपयोगकर्ता</a><button onclick="signOut()">Sign out / बाहर जाएँ</button><select aria-label="Language / भाषा" id="language" onchange="setLanguage(this.value)"><option value="en">English</option><option value="hi" lang="hi">हिन्दी</option></select><time id="date"></time></div></div><div class="heading"><h1 id="page">Trip ledger</h1><div class="actions"><button onclick="pay()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wallet icon" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg> Record payment</button><button class="primary" onclick="edit()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus icon" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> New trip</button></div></div><div id="periodTools"></div><div id="metrics" class="metrics"></div><section id="content"></section></main>
+<dialog id="calcDialog" aria-labelledby="calcTitle"><h2 id="calcTitle"></h2><label id="calcLabel" for="calcInput"></label><input id="calcInput" maxlength="160" autocomplete="off" oninput="updateCalculator()" onkeydown="if(event.key==='Enter'){event.preventDefault();applyCalculator()}"><output id="calcResult" aria-live="polite"></output><div class="calc-keys"><button type="button" onmousedown="event.preventDefault()" onclick="pressCalc(this.textContent)">C</button><button type="button" onmousedown="event.preventDefault()" onclick="pressCalc(this.textContent)">⌫</button><button type="button" onmousedown="event.preventDefault()" onclick="pressCalc(this.textContent)">%</button><button type="button" onmousedown="event.preventDefault()" onclick="pressCalc(this.textContent)">÷</button><button type="button" onmousedown="event.preventDefault()" onclick="pressCalc(this.textContent)">7</button><button type="button" onmousedown="event.preventDefault()" onclick="pressCalc(this.textContent)">8</button><button type="button" onmousedown="event.preventDefault()" onclick="pressCalc(this.textContent)">9</button><button type="button" onmousedown="event.preventDefault()" onclick="pressCalc(this.textContent)">×</button><button type="button" onmousedown="event.preventDefault()" onclick="pressCalc(this.textContent)">4</button><button type="button" onmousedown="event.preventDefault()" onclick="pressCalc(this.textContent)">5</button><button type="button" onmousedown="event.preventDefault()" onclick="pressCalc(this.textContent)">6</button><button type="button" onmousedown="event.preventDefault()" onclick="pressCalc(this.textContent)">−</button><button type="button" onmousedown="event.preventDefault()" onclick="pressCalc(this.textContent)">1</button><button type="button" onmousedown="event.preventDefault()" onclick="pressCalc(this.textContent)">2</button><button type="button" onmousedown="event.preventDefault()" onclick="pressCalc(this.textContent)">3</button><button type="button" onmousedown="event.preventDefault()" onclick="pressCalc(this.textContent)">+</button><button type="button" onmousedown="event.preventDefault()" onclick="pressCalc(this.textContent)">(</button><button type="button" onmousedown="event.preventDefault()" onclick="pressCalc(this.textContent)">0</button><button type="button" onmousedown="event.preventDefault()" onclick="pressCalc(this.textContent)">.</button><button type="button" onmousedown="event.preventDefault()" onclick="pressCalc(this.textContent)">)</button></div><div class="actions"><button id="calcCancel" onclick="calcDialog.close()"></button><button class="primary" id="calcUse" onclick="applyCalculator()"></button></div></dialog><dialog id="invoiceDialog" aria-labelledby="invoiceBody"><img class="ops-logo" src="/ops-logo.png" alt="OPS Constructions"><section id="invoiceBody"></section><div class="actions"><button id="printBill" onclick="window.print()"></button><button id="closeBill" onclick="this.closest('dialog').close()"></button></div></dialog><dialog id="modal"><div class="row"><h2 id="title"></h2><button onclick="modal.close()" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x icon" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><form id="form"><div id="fields" class="grid"></div><p id="error" role="alert"></p><button class="primary" id="submit">Save</button></form></dialog>
+<script>
+let S,tab='Trips',query='',busy=false;
+const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(n/100),today=()=>new Date().toLocaleDateString('en-CA'), sides=['buy','sell'];
+const paid=(t,s)=>S.payments.filter(p=>p.trip===t.id&&p.side===s).reduce((a,p)=>a+p.amount,0), bal=(t,s)=>t[s]-paid(t,s);
+function flags(t,s){if(t[s]==null)return '';if(t[s+'Unknown'])return 'Confirm payment history';let b=bal(t,s);if(b<0)return 'Advance';if(!b)return 'Settled';let due=t[s+'Due'];return due&&due<today()?'Overdue':due?'Outstanding':'Due date missing'}
+const glyphs={"trips":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-truck icon\" aria-hidden=\"true\"><path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"></path><path d=\"M15 18H9\"></path><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\"></path><circle cx=\"17\" cy=\"18\" r=\"2\"></circle><circle cx=\"7\" cy=\"18\" r=\"2\"></circle></svg>","alerts":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-bell icon\" aria-hidden=\"true\"><path d=\"M10.268 21a2 2 0 0 0 3.464 0\"></path><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"></path></svg>","party":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-users icon\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"></path><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle></svg>","cash":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-landmark icon\" aria-hidden=\"true\"><path d=\"M10 18v-7\"></path><path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\"></path><path d=\"M14 18v-7\"></path><path d=\"M18 18v-7\"></path><path d=\"M3 22h18\"></path><path d=\"M6 18v-7\"></path></svg>","book":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-book-open icon\" aria-hidden=\"true\"><path d=\"M12 5v16\"></path><path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\"></path></svg>","receive":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-down-left icon\" aria-hidden=\"true\"><path d=\"M17 7 7 17\"></path><path d=\"M17 17H7V7\"></path></svg>","pay":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right icon\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg>","margin":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chart-no-axes-combined icon\" aria-hidden=\"true\"><path d=\"M12 16v5\"></path><path d=\"M16 14.639V21\"></path><path d=\"M20 10.656V21\"></path><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\"></path><path d=\"M4 18.463V21\"></path><path d=\"M8 14.656V21\"></path></svg>","assistant":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles lucide-stars icon\" aria-hidden=\"true\"><path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"></path><path d=\"M20 2v4\"></path><path d=\"M22 4h-4\"></path><circle cx=\"4\" cy=\"20\" r=\"2\"></circle></svg>","plus":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus icon\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>","close":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x icon\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>","payment":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-wallet icon\" aria-hidden=\"true\"><path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"></path><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"></path></svg>","brand":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-layers lucide-layers-3 icon\" aria-hidden=\"true\"><path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"></path><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"></path><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"></path></svg>"};
+const icon=k=>glyphs[k];
+
+const hindi = {
+ "Rate pending":"दर दर्ज करना बाकी है",
+ "Enter a valid positive number or zero.":"शून्य या कोई धनात्मक संख्या दर्ज करें।",
+ "Vehicle number is required.":"वाहन संख्या दर्ज करें।",
+ "Enter a buy or sell rate.":"खरीद या बिक्री दर दर्ज करें।",
+ "Choose a PNG or JPEG under 5 MB.":"5 एमबी से छोटी PNG या JPEG फ़ोटो चुनें।",
+ "Record the corresponding purchase or sale first.":"पहले संबंधित खरीद या बिक्री दर्ज करें।",
+ "Payment must be at least one paisa.":"भुगतान कम से कम एक पैसा होना चाहिए।",
+ "Unknown trip.":"यात्रा नहीं मिली।",
+ "Choose a non-empty .xlsx workbook.":"ऐसी .xlsx फ़ाइल चुनें जिसमें डेटा हो।",
+ "File too large.":"फ़ाइल बहुत बड़ी है।",
+ "Workspace": "कार्यक्षेत्र",
+ "Local workspace": "स्थानीय कार्यक्षेत्र",
+ "Trip ledger": "यात्रा बही",
+ "Record payment": "भुगतान दर्ज करें",
+ "New trip": "नई यात्रा",
+ "Payment alerts": "भुगतान सूचनाएँ",
+ "Party balances": "पक्षवार बकाया",
+ "Cash & bank": "नकद और बैंक",
+ "Workbook": "एक्सेल फ़ाइलें",
+ "Ledger assistant": "बही सहायक",
+ "To collect": "लेना है",
+ "Confirmed receivables": "पुष्ट प्राप्य राशि",
+ "To pay": "देना है",
+ "Confirmed payables": "पुष्ट देय राशि",
+ "Trading margin": "व्यापार मार्जिन",
+ "Trips with a purchase and sale": "खरीद और बिक्री वाली यात्राएँ",
+ "Total trips": "कुल यात्राएँ",
+ "Recorded in the ledger": "बही में दर्ज",
+ "Purchases": "खरीद",
+ "Sales": "बिक्री",
+ "Payment to confirm": "भुगतान की पुष्टि बाकी",
+ "Missing due date": "नियत तारीख दर्ज नहीं है",
+ "Overdue": "मियाद बीत गई",
+ "Trading activity": "खरीद और बिक्री",
+ "All time": "पूरी अवधि",
+ "Payment review": "भुगतान की जाँच",
+ "View alerts →": "सूचनाएँ देखें →",
+ "Trip register": "यात्रा रजिस्टर",
+ "Search vehicle, party, site or date": "वाहन, पक्ष, स्थल या तारीख खोजें",
+ "Find a trip": "यात्रा खोजें",
+ "Pay supplier": "आपूर्तिकर्ता को भुगतान",
+ "Collect from buyer": "खरीदार से वसूली",
+ "Confirm payment history": "भुगतान विवरण की पुष्टि करें",
+ "Advance": "अग्रिम",
+ "Settled": "चुकता",
+ "Outstanding": "बकाया",
+ "Due date missing": "नियत तारीख दर्ज नहीं है",
+ "Party missing": "पक्ष का नाम दर्ज नहीं है",
+ "Amount pending confirmation": "राशि की पुष्टि बाकी है",
+ "No due date": "नियत तारीख दर्ज नहीं है",
+ "Review trip": "यात्रा की जाँच करें",
+ "No open payment alerts.": "कोई लंबित भुगतान सूचना नहीं है।",
+ "Suppliers": "आपूर्तिकर्ता",
+ "Buyers": "खरीदार",
+ "Unassigned": "नाम दर्ज नहीं है",
+ "confirmed net balance": "पुष्ट शुद्ध शेष",
+ "pending review": "जाँच लंबित",
+ "No entries yet.": "अभी कोई प्रविष्टि नहीं है।",
+ "Reconcile an account": "खाते का मिलान करें",
+ "Opening": "आरंभिक शेष",
+ "Expected": "अपेक्षित शेष",
+ "Counted": "वास्तविक शेष",
+ "Difference": "अंतर",
+ "Payments": "भुगतान",
+ "Paid": "दिया",
+ "Received": "प्राप्त",
+ "Unallocated payment": "यात्रा से नहीं जोड़ा गया भुगतान",
+ "Import BUY and SELL sheets": "खरीद और बिक्री शीट आयात करें",
+ "Upload a workbook to save the original file and import its BUY and SELL entries. Blank payments stay open for review.": "मूल फ़ाइल सहेजने और खरीद-बिक्री की प्रविष्टियाँ आयात करने के लिए एक्सेल फ़ाइल अपलोड करें। खाली भुगतान वाली प्रविष्टियाँ जाँच के लिए लंबित रहेंगी।",
+ "Choose workbook": "एक्सेल फ़ाइल चुनें",
+ "Export balances": "शेष राशि निर्यात करें",
+ "Download the purchase and sale registers with recorded payments and remaining balances.": "दर्ज भुगतान और शेष राशि सहित खरीद और बिक्री रजिस्टर डाउनलोड करें।",
+ "Download Excel": "एक्सेल डाउनलोड करें",
+ "Saved workbooks": "सहेजी गई एक्सेल फ़ाइलें",
+ "File saved. Entries need review:": "फ़ाइल सहेजी गई। इन प्रविष्टियों की जाँच करें:",
+ "File saved · Entries imported": "फ़ाइल सहेजी गई · प्रविष्टियाँ आयात हो गईं",
+ "Vehicle": "वाहन",
+ "Trip date": "यात्रा की तारीख",
+ "Purchase": "खरीद",
+ "Sale": "बिक्री",
+ "Action": "कार्रवाई",
+ "Edit trip": "यात्रा संपादित करें",
+ "Trip #": "यात्रा क्र.",
+ "Weighment &amp; documents": "तौल और दस्तावेज़",
+ "Net": "शुद्ध वज़न",
+ "Moisture": "नमी",
+ "Deduction": "कटौती",
+ "Billing weight": "बिल का वज़न",
+ "Receipt": "रसीद",
+ "No matching trips": "कोई मेल खाती यात्रा नहीं मिली",
+ "Date": "तारीख",
+ "Vehicle number": "वाहन संख्या",
+ "Site": "स्थल",
+ "Material": "सामग्री",
+ "Net weight": "शुद्ध वज़न",
+ "Moisture (%)": "नमी (%)",
+ "Billing weight override (optional)": "बिल के लिए अलग वज़न (वैकल्पिक)",
+ "Sale receipt number": "बिक्री रसीद संख्या",
+ "Supplier": "आपूर्तिकर्ता",
+ "Buyer": "खरीदार",
+ "Buy rate": "खरीद दर",
+ "Sell rate": "बिक्री दर",
+ "Pay supplier by": "आपूर्तिकर्ता को भुगतान की अंतिम तारीख",
+ "Collect by": "वसूली की अंतिम तारीख",
+ "Trip": "यात्रा",
+ "Direction": "भुगतान का प्रकार",
+ "Paid to supplier": "आपूर्तिकर्ता को दिया",
+ "Received from buyer": "खरीदार से प्राप्त",
+ "Amount (₹)": "राशि (₹)",
+ "Payment date": "भुगतान की तारीख",
+ "Account / method": "खाता / माध्यम",
+ "Reference": "संदर्भ",
+ "Attach slip or payment photo": "पर्ची या भुगतान की फ़ोटो जोड़ें",
+ "Daily account reconciliation": "दैनिक खाता मिलान",
+ "Start-of-day balance": "दिन का आरंभिक शेष",
+ "Closing count or bank balance": "दिन के अंत में नकदी या बैंक शेष",
+ "Upload workbook": "एक्सेल फ़ाइल अपलोड करें",
+ "Original workbook": "मूल एक्सेल फ़ाइल",
+ "Upload and save": "अपलोड करें और सहेजें",
+ "Save": "सहेजें",
+ "Close": "बंद करें",
+ "How can I help with your ledger?": "आपको बही में क्या करना है?",
+ "Search trips, check balances, or prepare a payment for review.": "यात्राएँ खोजें, बकाया देखें या भुगतान का मसौदा तैयार करें।",
+ "Your request": "आपका अनुरोध",
+ "Find trips in Chandauli": "चंदौली की यात्राएँ खोजें",
+ "Ask assistant": "सहायक से पूछें",
+ "Your request is sent to Groq. Ledger searches run on this Mac.": "आपका अनुरोध Groq को भेजा जाता है। बही की खोज इसी Mac पर होती है।",
+ "Connect Groq": "Groq से जुड़ें",
+ "API key for this session": "इस सत्र की API कुंजी",
+ "Working…": "काम जारी है…",
+ "Review the new trip form.": "नई यात्रा का विवरण जाँचें।",
+ "Review the payment details before saving.": "सहेजने से पहले भुगतान का विवरण जाँचें।",
+ "Try “Show payment alerts”, “Find trips in Varanasi”, or “Prepare a supplier payment for trip 1”.": "“भुगतान सूचनाएँ दिखाएँ”, “वाराणसी की यात्राएँ खोजें” या “यात्रा 1 के लिए भुगतान तैयार करें” लिखें।",
+ "Use an image under 5 MB": "5 एमबी से छोटी फ़ोटो चुनें",
+ "Choose a workbook under 8 MB.": "8 एमबी से छोटी एक्सेल फ़ाइल चुनें।",
+ "Could not reach Groq. Try again.": "Groq से संपर्क नहीं हो सका। फिर कोशिश करें।",
+ "Connect Groq to use the assistant.": "सहायक के लिए Groq से जुड़ें।",
+ "Choose Buy or Sell for the unlabelled sheet.": "बिना लेबल वाली शीट के लिए खरीद या बिक्री चुनें।"
+};
+let lang = localStorage.getItem('ledger-language')==='hi'?'hi':'en';
+function locale(){return lang==='hi'?'hi-IN':'en-IN'}
+function tr(value){
+ if(lang!=='hi'||typeof value!=='string')return value;
+ if(value.startsWith('Edit trip #'))return 'यात्रा संपादित करें #'+value.slice(11);
+ if(value.includes('check payment date'))return value.replace('check payment date','भुगतान की तारीख जाँचें').replace('(blank)','(खाली)');
+ return hindi[value]??value;
+}
+function languageChrome(){
+ document.documentElement.lang=lang;
+ document.title=tr('Trip ledger')+' · OPS Constructions';
+ $('language').value=lang;
+ for(const [selector,label] of [['.store','Local workspace'],['.topline>span','Workspace'],['.actions button','Record payment'],['.actions .primary','New trip']]){
+   const node=[...document.querySelector(selector).childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+   if(node)node.textContent=' '+tr(label)+' ';
+ }
+ document.querySelector('#modal [aria-label]').setAttribute('aria-label',tr('Close'));
+}
+function setLanguage(value){lang=value==='hi'?'hi':'en';localStorage.setItem('ledger-language',lang);aiReply='';languageChrome();if(S)render()}
+languageChrome();
+const allPeriod={mode:'all',from:'',to:''};
+let period={...allPeriod};
+const requestedDay=new URLSearchParams(location.search).get('day');
+if(/^\d{4}-\d{2}-\d{2}$/.test(requestedDay||'')){
+ period={mode:'day',from:requestedDay,to:requestedDay};
+}
+const dateTabs=['Trips','Payment alerts','Party balances','Cash & bank','Workbook'];
+Object.assign(hindi,{'Period':'अवधि','Calendar month':'महीना','Single date':'एक तारीख','Date range':'तारीख की सीमा','Month':'महीना','From':'आरंभ','Through':'अंत (सहित)','Apply':'लागू करें','Clear filter':'फ़िल्टर हटाएँ','Current balances for trips dated in this period.':'इस अवधि की यात्राओं की वर्तमान बकाया राशि।','Payments and account checks use their own dates.':'भुगतान और खाता मिलान उनकी अपनी तारीख के अनुसार दिखाए जाते हैं।','No payments in this period.':'इस अवधि में कोई भुगतान नहीं है।'});
+function matchesPeriod(day){
+ return period.mode==='all'||(day && day>=period.from && day<=period.to);
+}
+function periodLabel(){
+ if(period.mode==='all')return tr('All time');
+ const fmt=(day,options)=>new Date(day+'T12:00:00').toLocaleDateString(locale(),options);
+ if(period.mode==='month')return fmt(period.from,{month:'long',year:'numeric'});
+ const show=day=>fmt(day,{day:'numeric',month:'short',year:'numeric'});
+ return period.from===period.to?show(period.from):show(period.from)+' – '+show(period.to);
+}
+function exportLink(){
+ const params=new URLSearchParams();
+ if(period.mode!=='all'){params.set('from',period.from);params.set('to',period.to)}
+ if(query)params.set('q',query);
+ const filename='Ledger'+(period.from?'_'+period.from+'_'+period.to:'')+'.xlsx';
+ return '<a class="btn" href="/ledger.xlsx?'+esc(params.toString())+'" download="'+filename+'">'+tr('Download Excel')+'</a>';
+}
+function renderPeriod(mode=period.mode){
+ const host=$('periodTools');
+ if(!dateTabs.includes(tab)){host.innerHTML='';return}
+ const months=[...new Set([...S.trips,...S.payments,...S.checks].map(r=>r.day).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).map(d=>d.slice(0,7)))].sort().reverse();
+ const options=[['all','All time'],['month','Calendar month'],['day','Single date'],['range','Date range']].filter(([k])=>k!=='month'||months.length);
+ let fields='';
+ if(mode==='month'){
+   fields='<label>'+tr('Month')+'<select name="month">'+months.map(m=>'<option value="'+m+'" '+(m===period.from.slice(0,7)?'selected':'')+'>'+new Date(m+'-01T12:00:00').toLocaleDateString(locale(),{year:'numeric',month:'long'})+'</option>').join('')+'</select></label>';
+ }else if(mode==='day'||mode==='range'){
+   fields='<label>'+tr(mode==='day'?'Date':'From')+'<input required name="start" type="date" value="'+(period.from||today())+'"></label>';
+   if(mode==='range')fields+='<label>'+tr('Through')+'<input required name="end" type="date" value="'+(period.to||period.from||today())+'"></label>';
+ }
+ host.innerHTML='<form class="period-form" onsubmit="applyPeriod(event)"><label>'+tr('Period')+'<select name="mode" onchange="changePeriodMode(this.value)">'+options.map(([k,l])=>'<option value="'+k+'" '+(mode===k?'selected':'')+'>'+tr(l)+'</option>').join('')+'</select></label>'+fields+(mode==='all'?'':'<button>'+tr('Apply')+'</button>')+(period.mode==='all'?'':'<button type="button" onclick="changePeriodMode(&quot;all&quot;)">'+tr('Clear filter')+'</button>')+(period.mode==='all'?'':'<small>'+periodLabel()+' · '+tr('Current balances for trips dated in this period.')+(tab==='Cash & bank'?' '+tr('Payments and account checks use their own dates.'):'')+'</small>')+'</form>';
+ const form=host.firstElementChild;
+ if(form.elements.end){form.elements.end.min=form.elements.start.value;form.elements.start.oninput=()=>{form.elements.end.min=form.elements.start.value}}
+}
+function changePeriodMode(mode){
+ if(mode==='all'){period={...allPeriod};render()}else renderPeriod(mode);
+}
+function applyPeriod(event){
+ event.preventDefault();
+ const data=new FormData(event.target),mode=data.get('mode');
+ if(mode==='all')return changePeriodMode(mode);
+ const month=data.get('month');
+ let from=data.get('start'),to=data.get('end')||from;
+ if(mode==='month'){
+   from=month+'-01';
+   const [year,m]=month.split('-').map(Number);
+   to=month+'-'+new Date(year,m,0).getDate();
+ }
+ period={mode,from,to};render();
+}
+function render(){
+ renderPeriod();
+ const trips=dateTabs.includes(tab)?S.trips.filter(t=>matchesPeriod(t.day)):S.trips;
+ const payments=S.payments.filter(p=>matchesPeriod(p.day));
+ let m=sides.map(s=>trips.reduce((a,t)=>a+(t[s]!=null&&!t[s+'Unknown']?Math.max(0,bal(t,s)):0),0));
+ let margin=trips.reduce((a,t)=>a+(t.buy!=null&&t.sell!=null?t.sell-t.buy:0),0);
+ const pages=[['Trips','Trip ledger','trips'],['Payment alerts','Payment alerts','alerts'],['Party balances','Party balances','party'],['Cash & bank','Cash & bank','cash'],['Workbook','Workbook','book'],['Assistant','Ledger assistant','assistant']];
+ const page=pages.find(p=>p[0]===tab)[1];
+ $('page').textContent=$('crumb').textContent=tr(page);
+ $('date').textContent=new Date().toLocaleDateString(locale(),{day:'numeric',month:'short',year:'numeric'});
+ $('metrics').innerHTML=[['To collect',money(m[1]),'Confirmed receivables','receive'],['To pay',money(m[0]),'Confirmed payables','pay'],['Trading margin',money(margin),'Trips with a purchase and sale','margin'],['Total trips',trips.length,'Recorded in the ledger','trips']].map(([label,value,note,key])=>'<div class="card"><div class="metric-head"><span class="symbol"><img src="/icons/'+key+'.png" alt=""></span>'+tr(label)+'</div><strong>'+value+'</strong><small>'+tr(note)+'</small></div>').join('');
+ $('nav').innerHTML=pages.map(([key,label,symbol])=>'<button data-tab="'+esc(key)+'" aria-current="'+(tab===key)+'" onclick="switchTab(this.dataset.tab)"><span class="nav-tile"><img src="/icons/'+symbol+'.png" alt=""></span>'+tr(label)+'</button>').join('');
+ let out='';
+ if(tab==='Assistant')out=assistantView();
+ if(tab==='Trips'){
+   const totals=sides.map(side=>trips.reduce((sum,t)=>sum+(t[side]||0),0));
+   const issues=trips.flatMap(t=>sides.map(side=>flags(t,side)));
+   const bars=totals.map((v,i)=>'<div class="barrow"><span>'+tr(['Purchases','Sales'][i])+'</span><div class="track"><div class="fill" style="width:'+100*v/Math.max(...totals,1)+'%"></div></div><b>'+money(v)+'</b></div>').join('');
+   const alerts=[['Payment to confirm','Confirm payment history'],['Missing due date','Due date missing'],['Overdue','Overdue']].map(([label,key])=>'<div class="review"><span>'+tr(label)+'</span><span class="count">'+issues.filter(v=>v===key).length+'</span></div>').join('');
+   out='<div class="summary"><section class="panel"><div class="panelhead"><h2>'+tr("Trading activity")+'</h2><small>'+periodLabel()+'</small></div>'+bars+'</section><section class="panel"><div class="panelhead"><h2>'+tr("Payment review")+'</h2><button class="link" onclick="switchTab(this.dataset.tab)" data-tab="Payment alerts">'+tr("View alerts \u2192")+'</button></div>'+alerts+'</section></div><section class="panel register"><div class="panelhead"><h2>'+tr("Trip register")+'</h2><input class="search" id="search" type="search" aria-label="'+tr("Find a trip")+'" placeholder="'+tr("Search vehicle, party, site or date")+'" oninput="query=this.value; listTrips()"></div><div id="list"></div></section>';
+ }
+ if(tab==='Payment alerts'){for(let t of trips)for(let s of sides){let status=flags(t,s);if(status&&status!=='Settled'&&status!=='Advance')out+='<article><div class="row"><strong>'+esc(t.vehicle)+' · '+tr(s==='buy'?'Pay supplier':'Collect from buyer')+'</strong><span class="tag">'+tr(status)+'</span></div><p>'+esc(t[s==='buy'?'supplier':'buyer']||tr('Party missing'))+' · '+(t[s+'Unknown']?tr('Amount pending confirmation'):money(bal(t,s)))+' · '+esc(t[s+'Due']||tr('No due date'))+'</p><button onclick="edit('+t.id+')">'+tr("Review trip")+'</button></article>'}out ||= '<article>'+tr("No open payment alerts.")+'</article>'}
+ if(tab==='Party balances'){for(let s of sides){out+='<h2>'+tr(s==='buy'?'Suppliers':'Buyers')+'</h2>';let groups=new Map;for(let t of trips.filter(t=>t[s]!=null)){let name=t[s==='buy'?'supplier':'buyer']||tr('Unassigned');let g=groups.get(name)||[0,0];if(t[s+'Unknown'])g[1]++;else g[0]+=bal(t,s);groups.set(name,g)}for(let [k,[v,n]] of groups)out+='<article class="row"><strong>'+esc(k)+'</strong><span>'+money(v)+' '+tr('confirmed net balance')+' · '+n+' '+tr("pending review")+'</span></article>';if(!groups.size)out+='<p>'+tr("No entries yet.")+'</p>'}}
+ if(tab==='Cash & bank'){out='<button onclick="check()">'+tr("Reconcile an account")+'</button>';for(let c of S.checks.filter(c=>matchesPeriod(c.day))){let movement=S.payments.filter(p=>p.day===c.day&&p.account===c.account).reduce((a,p)=>a+(p.side==='sell'?1:-1)*p.amount,0), expected=c.opening+movement;out+='<article><b>'+esc(c.account)+' · '+esc(c.day)+'</b><p>'+tr("Opening")+' '+money(c.opening)+' · '+tr('Expected')+' '+money(expected)+' · '+tr('Counted')+' '+money(c.counted)+' · '+tr('Difference')+' '+money(c.counted-expected)+'</p></article>'}out+='<h2>'+tr("Payments")+'</h2>'+(payments.length?payments.map(p=>'<article class="row"><span>'+esc(p.day)+' · '+esc(p.account)+' · '+(p.trip?tr('Trip #')+p.trip:tr('Unallocated payment'))+' · '+esc(p.ref)+' '+S.images.filter(i=>i.label==='Payment #'+p.id).map(i=>'<a href="/image/'+i.id+'" target="_blank">'+tr('Receipt')+'</a>').join(' ')+'</span><strong>'+tr(p.side==='buy'?'Paid':'Received')+' '+money(p.amount)+'</strong></article>').join(''):'<p>'+tr('No payments in this period.')+'</p>')}
+ if(tab==='Workbook')out='<article><h2>'+tr("Import BUY and SELL sheets")+'</h2><p>'+tr("Upload a workbook to save the original file and import its BUY and SELL entries. Blank payments stay open for review.")+'</p><button onclick="upload()">'+tr("Choose workbook")+'</button></article><article><h2>'+tr("Export balances")+'</h2><p>'+tr("Download the purchase and sale registers with recorded payments and remaining balances.")+'</p><small>'+esc(periodLabel()+(query?' · '+query:''))+'</small> '+exportLink()+'</article>';
+ if(tab==='Workbook' && S.uploads.length)out+='<h2>'+tr("Saved workbooks")+'</h2>'+S.uploads.map(u=>'<article><a download="'+esc(u.name)+'" href="/workbook/'+u.hash+'">'+esc(u.name)+'</a><p>'+ (u.issue?tr('File saved. Entries need review:')+' '+esc(tr(u.issue)):tr('File saved · Entries imported'))+'</p>'+(u.issue.startsWith('Choose Buy')?classifyControls(u.hash):'')+'</article>').join('');
+ $('content').innerHTML=out;if(tab==='Trips'){$('search').value=query;listTrips()}
+}
+function switchTab(x){tab=x;render()}
+Object.assign(hindi,{'Raise invoice':'बिल बनाएँ','View invoice':'बिल देखें','Seller name':'विक्रेता का नाम','Buyer name':'खरीदार का नाम','Invoice date':'बिल की तारीख','Issue invoice':'बिल जारी करें','Sales invoice':'बिक्री बिल','Print / Save PDF':'प्रिंट / PDF सहेजें','Invoice total':'बिल की कुल राशि','Rate':'दर','Quantity':'मात्रा'});
+function invoiceAction(t){
+ if(t.sell==null)return '';
+ const invoice=S.invoices.find(i=>i.trip===t.id);
+ return invoice?'<button onclick="viewInvoice('+invoice.id+')">'+tr('View invoice')+'</button>':'<button onclick="raiseInvoice('+t.id+')">'+tr('Raise invoice')+'</button>';
+}
+function raiseInvoice(id){
+ const t=S.trips.find(x=>x.id===id);
+ const fields=field('Seller name','seller','OPS Constructions','text','required')+field('Buyer name','buyer',t.buyer||'','text','required')+field('Invoice date','issued',today(),'date','required')+'<p>'+esc(t.vehicle)+' · '+money(t.sell)+'</p>';
+ openForm(tr('Raise invoice'),fields,async data=>{
+   const result=await api('invoice',{...data,trip:id});
+   if(!S.invoices.some(i=>i.trip===id))S.invoices.push({id:result.id,trip:id});
+   $('modal').close();render();await viewInvoice(result.id);
+ });
+ $('submit').textContent=tr('Issue invoice');
+}
+async function viewInvoice(id){
+ try{
+   const response=await fetch('/invoice/'+id);
+   if(!response.ok)throw Error(tr('Unknown trip.'));
+   const i=await response.json();
+   const line=(label,value)=>'<p><strong>'+tr(label)+'</strong> · '+esc(value)+'</p>';
+   $('invoiceBody').innerHTML='<h2>'+tr('Sales invoice')+' #INV-'+String(i.id).padStart(5,'0')+'</h2>'+line('Invoice date',i.issued)+line('Seller name',i.seller)+line('Buyer name',i.buyer)+line('Trip date',i.day)+line('Vehicle',i.vehicle)+line('Material',i.material)+line('Quantity',i.weight)+line('Rate',money(Math.round(Number(i.rate)*100)))+line('Invoice total',money(i.amount));
+   $('printBill').textContent=tr('Print / Save PDF');$('closeBill').textContent=tr('Close');$('invoiceDialog').showModal();
+ }catch(e){alert(e.message)}
+}
+function listTrips(){
+ const datedTrips=S.trips.filter(t=>matchesPeriod(t.day));
+ const rows=datedTrips.filter(t=>[t.vehicle,t.supplier,t.buyer,t.site,t.day,t.receipt].join(' ').toLowerCase().includes(query.toLowerCase()));
+ const body=rows.map(t=>{
+   const images=S.images.filter(i=>i.trip===t.id);
+   const records=sides.map(side=>'<td class="num">'+(t[side]==null?(t.sell==null&&t.buy==null?tr('Rate pending'):'—'):money(t[side])+'<small>'+tr(flags(t,side))+'</small>')+'</td>').join('');
+   const files=images.map(i=>'<a href="/image/'+i.id+'" target="_blank">'+esc(i.label)+'</a>').join('');
+   return '<tr><td><b>'+esc(t.vehicle)+'</b><small>'+tr("Trip #")+''+t.id+'</small></td><td>'+esc(t.day)+'</td>'+records+'<td><button onclick="edit('+t.id+')">'+tr("Edit trip")+'</button> '+invoiceAction(t)+'</td></tr><tr><td colspan="5" class="details"><details><summary>'+tr("Weighment &amp; documents")+''+(images.length?' ('+images.length+')':'')+'</summary><p>'+esc([t.site,t.material].filter(Boolean).join(' · '))+'</p><p>'+tr("Net")+' '+esc(t.net)+' · '+tr('Moisture')+' '+esc(t.moisture)+'% · '+tr('Deduction')+' '+(Number(t.net)*Number(t.moisture)/100).toFixed(4)+' · '+tr('Billing weight')+' '+esc(t.weight)+' · '+tr('Receipt')+' '+esc(t.receipt||'—')+'</p>'+files+'</details></td></tr>';
+ }).join('');
+ $('list').innerHTML='<div class="tablewrap"><table><thead><tr><th>'+tr("Vehicle")+'</th><th>'+tr("Trip date")+'</th><th class="num">'+tr("Purchase")+'</th><th class="num">'+tr("Sale")+'</th><th>'+tr("Action")+'</th></tr></thead><tbody>'+body+'</tbody></table></div><div class="foot">'+(rows.length?(lang==='hi'?datedTrips.length+' में से '+rows.length+' यात्राएँ':rows.length+' of '+datedTrips.length+' trips'):tr('No matching trips'))+' '+exportLink()+'</div>';
+}
+const field=(label,name,value='',type='text',attrs='')=>'<label>'+tr(label)+'<input name="'+name+'" type="'+type+'" value="'+esc(value)+'" '+attrs+'></label>';
+const amount=(label,name,value='',attrs='')=>'<div class="number-entry">'+field(label,name,value,'number','min="0" step="any" '+attrs)+'<button type="button" class="calc-launch" data-field="'+name+'" onclick="openCalculator(this)" aria-label="'+esc(tr('Calculator')+' · '+tr(label))+'">'+tr('Calc')+'</button></div>';
+Object.assign(hindi,{'Calculator':'कैलकुलेटर','Calc':'गणना','Expression':'गणना लिखें','Use result':'परिणाम भरें','Cancel':'रद्द करें','Check the expression.':'गणना जाँचें।','Cannot divide by zero.':'शून्य से भाग नहीं दे सकते।','Result outside the field limits.':'परिणाम इस फ़ील्ड की सीमा से बाहर है।'});
+let calcTarget;
+function calculate(source){
+ const text=source.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');
+ const tokens=text.match(/(?:\d+(?:\.\d*)?|\.\d+)|[()+*/%\-]|[^\s]/g)||[];
+ let pos=0;
+ function fail(){throw Error('Check the expression.')}
+ function factor(){
+   const token=tokens[pos++];
+   if(token==='-'||token==='+')return (token==='-'?-1:1)*factor();
+   let value;
+   if(token==='('){value=sum();if(tokens[pos++]!==')')fail()}
+   else{if(!token||!/^\d|^\.\d/.test(token))fail();value=Number(token)}
+   if(tokens[pos]==='%'){pos++;value/=100}
+   return value;
+ }
+ function product(){
+   let value=factor();
+   while(tokens[pos]==='*'||tokens[pos]==='/'){
+     const op=tokens[pos++],other=factor();
+     if(op==='/'&&other===0)throw Error('Cannot divide by zero.');
+     value=op==='*'?value*other:value/other;
+   }
+   return value;
+ }
+ function sum(){
+   let value=product();
+   while(tokens[pos]==='+'||tokens[pos]==='-'){
+     const op=tokens[pos++],other=product();
+     value=op==='+'?value+other:value-other;
+   }
+   return value;
+ }
+ const value=sum();
+ if(pos!==tokens.length||!Number.isFinite(value))fail();
+ return Number(value.toPrecision(15));
+}
+function updateCalculator(){
+ const entry=$('calcInput'),result=$('calcResult'),use=$('calcUse');
+ use.disabled=true;result.textContent='';
+ if(!entry.value.trim())return;
+ try{
+   const value=calculate(entry.value);
+   if(value<Number(calcTarget.min)||(calcTarget.max!==''&&value>Number(calcTarget.max)))throw Error('Result outside the field limits.');
+   result.textContent='= '+value;use.value=String(value);use.disabled=false;
+ }catch(e){result.textContent=tr(e.message)}
+}
+function openCalculator(button){
+ calcTarget=$('form').elements[button.dataset.field];
+ $('calcTitle').textContent=tr('Calculator')+' · '+calcTarget.labels[0].textContent.trim();
+ $('calcLabel').textContent=tr('Expression');$('calcUse').textContent=tr('Use result');$('calcCancel').textContent=tr('Cancel');
+ $('calcInput').value=calcTarget.value;updateCalculator();$('calcDialog').showModal();$('calcInput').select();
+}
+function pressCalc(key){
+ const input=$('calcInput');
+ if(key==='C')input.value='';
+ else{
+   let start=input.selectionStart,end=input.selectionEnd;
+   if(key==='⌫'&&start===end)start=Math.max(0,start-1);
+   if(key==='⌫'||input.value.length-(end-start)<160)input.setRangeText(key==='⌫'?'':key,start,end,'end');
+ }
+ input.focus();updateCalculator();
+}
+function applyCalculator(){
+ if($('calcUse').disabled)return;
+ calcTarget.value=$('calcUse').value;calcTarget.dispatchEvent(new Event('input',{bubbles:true}));
+ $('calcDialog').close();calcTarget.focus();
+}
+
+const photo=()=>field('Attach slip or payment photo','photo','','file','accept="image/png,image/jpeg"');
+function openForm(name,html,save){$('title').textContent=tr(name);$('fields').innerHTML=html;$('error').textContent='';$('submit').textContent=tr('Save');$('modal').showModal();$('form').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;$('submit').disabled=true;try{await save(Object.fromEntries(new FormData(e.target)));}catch(err){$('error').textContent=tr(err.message)}finally{busy=false;$('submit').disabled=false}}}
+function encode(f){return new Promise((res,rej)=>{let r=new FileReader;r.onload=()=>res(r.result.split(',')[1]);r.onerror=()=>rej(Error('Could not read file'));r.readAsDataURL(f)})}
+async function api(a,d){let r=await fetch('/'+a,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(r.status===401){location.reload();throw Error('Sign in required.')}let v=await r.json();if(!r.ok)throw Error(v.error);return v}
+async function save(a,d){if(d.photo?.size){if(d.photo.size>5000000)throw Error('Use an image under 5 MB');d.image=await encode(d.photo)}delete d.photo;S=await api(a,d);$('modal').close();render()}
+function edit(id){let t=S.trips.find(t=>t.id===id)||{};let html=field('Date','day',t.day||today(),'date','required')+field('Vehicle number','vehicle',t.vehicle,'text','required')+field('Site','site',t.site)+field('Material','material',t.material??'Red sand')+amount('Net weight','net',t.net,'required')+amount('Moisture (%)','moisture',t.moisture??0,'required max="100"')+amount('Billing weight override (optional)','weight',t.weight)+field('Sale receipt number','receipt',t.receipt);
+ for(let s of sides){let party=s==='buy'?'supplier':'buyer';html+=field(s==='buy'?'Supplier':'Buyer',party,t[party])+amount(s==='buy'?'Buy rate':'Sell rate',s+'Rate',t[s+'Rate'])+field(s==='buy'?'Pay supplier by':'Collect by',s+'Due',t[s+'Due'],'date');if(t[s+'Unknown'])html+='<label><input type="checkbox" name="'+s+'Confirm">'+(lang==='hi'?(s==='buy'?'मैंने सभी आपूर्तिकर्ता भुगतानों की पुष्टि की है':'मैंने खरीदार से प्राप्त सभी भुगतानों की पुष्टि की है'):'I verified all '+(s==='buy'?'supplier payments':'buyer collections')+' are recorded')+'</label>'}
+ openForm(id?'Edit trip #'+id:'New trip',html+photo(),d=>{for(let s of sides){if(t[s+'Unknown'])d[s+'Unknown']=!d[s+'Confirm'];delete d[s+'Confirm']}return save('trip',{...d,id})})}
+function pay(){if(!S.trips.length)return edit();openForm('Record payment','<label>'+tr("Trip")+'<select name="trip">'+S.trips.map(t=>'<option value="'+t.id+'">#'+t.id+' · '+esc(t.vehicle)+' · '+esc(t.day)+'</option>').join('')+'</select></label><label>'+tr("Direction")+'<select name="side"><option value="buy">'+tr("Paid to supplier")+'</option><option value="sell">'+tr("Received from buyer")+'</option></select></label>'+amount('Amount (₹)','amount','','required')+field('Payment date','day',today(),'date','required')+field('Account / method','account','Cash','text','required')+field('Reference','ref')+photo(),d=>save('payment',d))}
+function check(){openForm('Daily account reconciliation',field('Account / method','account','Cash','text','required')+field('Date','day',today(),'date','required')+amount('Start-of-day balance','opening','','required')+amount('Closing count or bank balance','counted','','required'),d=>save('check',d))}
+function upload(){
+ openForm('Upload workbook',field('Original workbook','file','','file','accept=".xlsx" required'),async d=>{
+   if(d.file.size>8000000)throw Error('Choose a workbook under 8 MB.');
+   await save('upload',{name:d.file.name,file:await encode(d.file)});
+ });
+ $('submit').textContent=tr('Upload and save');
+}
+function classifyControls(hash){
+ return ['buy','sell'].map(side=>'<button data-hash="'+hash+'" data-side="'+side+'" onclick="classifyBook(this)">'+(lang==='hi'?(side==='buy'?'खरीद के रूप में आयात करें':'बिक्री के रूप में आयात करें'):'Import as '+side)+'</button>').join(' ');
+}
+async function classifyBook(button){
+ try{S=await api('classify',{hash:button.dataset.hash,side:button.dataset.side});render()}catch(e){alert(e.message)}
+}
+let aiReply='';
+function assistantView(){
+ return '<section class="panel ai-panel"><div class="ai-mark">'+icon('assistant')+'</div><h2>'+tr("How can I help with your ledger?")+'</h2><p>'+tr("Search trips, check balances, or prepare a payment for review.")+'</p><form onsubmit="askLedger(event)"><label for="question">'+tr("Your request")+'</label><input id="question" required maxlength="2000" placeholder="'+tr("Find trips in Chandauli")+'"><button class="primary">'+tr("Ask assistant")+'</button></form><div id="aiReply" role="status">'+esc(aiReply)+'</div><small>'+tr("Your request is sent to Groq. Ledger searches run on this Mac.")+'</small>'+(!S.groq?'<p><button onclick="connectAI()">'+tr("Connect Groq")+'</button></p>':'')+'</section>';
+}
+function connectAI(){openForm('Connect Groq',field('API key for this session','key','','password','required autocomplete="off"'),async d=>{await api('configure_ai',d);S.groq=true;$('modal').close();render()})}
+async function askLedger(event){
+ event.preventDefault();const btn=event.target.querySelector('button');btn.disabled=true;
+ const output=$('aiReply');output.textContent=tr('Working…');
+ try{
+   const result=await api('assistant',{question:$('question').value});
+   const views={alerts:'Payment alerts',balances:'Party balances',cash:'Cash & bank',workbook:'Workbook'};
+   if(views[result.action])return switchTab(views[result.action]);
+   if(result.action==='search'){query=String(result.query||'');return switchTab('Trips')}
+   if(result.action==='new_trip'){output.textContent=tr('Review the new trip form.');return edit()}
+   if(result.action==='payment'){
+     output.textContent=tr('Review the payment details before saving.');pay();
+     const form=$('form').elements;
+     if(!form.trip)return;
+     form.trip.value=S.trips.some(t=>t.id===Number(result.trip))?String(result.trip):'';
+     form.trip.required=true;
+     form.side.value=['buy','sell'].includes(result.side)?result.side:'';form.side.required=true;
+     if(Number(result.amount)>0)form.amount.value=Number(result.amount);
+     return;
+   }
+   if(result.action==='summary'){
+     const sums=sides.map(s=>S.trips.reduce((a,t)=>a+(t[s]||0),0));
+     aiReply=lang==='hi'?S.trips.length+' यात्राएँ। कुल खरीद '+money(sums[0])+'। कुल बिक्री '+money(sums[1])+'। लंबित राशियों के लिए भुगतान सूचनाएँ देखें।':S.trips.length+' trips. Purchases '+money(sums[0])+'. Sales '+money(sums[1])+'. See Payment alerts for balances awaiting confirmation.';
+   }else aiReply='Try “Show payment alerts”, “Find trips in Varanasi”, or “Prepare a supplier payment for trip 1”.';
+   output.textContent=tr(aiReply);
+ }catch(e){output.textContent=tr(e.message)}finally{btn.disabled=false}
+}
+async function signOut(){await api('access/logout',{});location.replace('/')}
+fetch('/access/status').then(r=>r.json()).then(v=>{if(!v.signed_in)location.reload();else $('manageUsers').hidden=!v.owner});
+async function refreshLedger(){
+ if(document.querySelector('dialog[open]'))return;
+ try{
+   const response=await fetch('/state',{cache:'no-store'});
+   if(response.status===401){location.reload();return}if(!response.ok)throw Error();
+   const latest=await response.json();
+   if(JSON.stringify(S)!==JSON.stringify(latest)){S=latest;render()}
+ }catch{if(!S)$('content').textContent='Could not load ledger. Check the local server and reload.'}
+}
+window.addEventListener('focus',refreshLedger);
+refreshLedger();
+</script></html>
