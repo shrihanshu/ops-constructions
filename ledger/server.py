@@ -18,10 +18,12 @@ from openpyxl import Workbook, load_workbook
 ROOT = Path(__file__).resolve().parent
 DB = Path(os.environ.get("LEDGER_DB", Path.home() / ".ops-constructions" / "ledger.sqlite"))
 DB.parent.mkdir(parents=True, exist_ok=True)
+SIGNATURE = DB.parent / "invoice-signature.png"
 access = Access(DB)
 db = sqlite3.connect(DB)
 db.row_factory = sqlite3.Row
 db.executescript("""
+CREATE TABLE IF NOT EXISTS invoice_signatures(hash TEXT PRIMARY KEY, image BLOB NOT NULL);
 CREATE TABLE IF NOT EXISTS invoices(id INTEGER PRIMARY KEY, trip INTEGER UNIQUE NOT NULL, snapshot TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS trips(id INTEGER PRIMARY KEY, data TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS payments(id INTEGER PRIMARY KEY, trip INTEGER, side TEXT, amount INTEGER, day TEXT, account TEXT, ref TEXT);
@@ -113,6 +115,26 @@ def apply(action,d):
         snapshot=dict(seller=seller,buyer=buyer,issued=issued,trip=ident,
                       day=sale["day"],vehicle=sale["vehicle"],material=sale.get("material") or "Red sand",
                       weight=sale["weight"],rate=sale["sellRate"],amount=sale["sell"],receipt=sale.get("receipt",""))
+        for key in ("sellerAddress", "sellerGST", "buyerAddress", "buyerGST", "description",
+                    "hsn", "signatory", "accountName", "accountNo", "ifsc", "bank", "branch"):
+            snapshot[key] = d.get(key, "").strip()
+        if d.get("due"):
+            snapshot["due"] = date.fromisoformat(d["due"]).isoformat()
+            if snapshot["due"] < issued:
+                raise ValueError("Due date must be on or after the invoice date.")
+        # The recorded sale is the amount owed. Extract included GST in paise.
+        if d.get("gst"):
+            rate = number(d["gst"], 100)
+            snapshot["gst"] = str(rate)
+            snapshot["tax"] = int(rounded(Decimal(sale["sell"]) * rate / (100 + rate), "1"))
+        if d.get("includeSignature"):
+            if snapshot["signatory"].casefold() != "anurag singh":
+                raise ValueError("The saved signature is for Anurag Singh. Uncheck it for a different signatory.")
+            if not SIGNATURE.exists():
+                raise ValueError("Signature unavailable. Uncheck the signature to issue without it.")
+            image = SIGNATURE.read_bytes()
+            snapshot["signatureHash"] = hashlib.sha256(image).hexdigest()
+            db.execute("INSERT OR IGNORE INTO invoice_signatures VALUES(?,?)", (snapshot["signatureHash"], image))
         result=db.execute("INSERT INTO invoices(trip,snapshot) VALUES(?,?)",(ident,json.dumps(snapshot)))
         return {"id":result.lastrowid}
     if action == "configure_ai": return assistant.configure(d.get("key"))
@@ -183,11 +205,13 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control","no-store")
         self.send_header("X-Frame-Options","DENY")
         if getattr(self,"session_cookie",None):
-            self.send_header("Set-Cookie",self.session_cookie)
+            self.send_header("Set-Cookie",self.session_cookie+("; Secure" if os.getenv("LEDGER_PUBLIC_HOST") else ""))
         self.end_headers()
         self.wfile.write(raw)
 
     def local_host(self):
+        if os.getenv("LEDGER_PUBLIC_HOST"):
+            return self.headers.get("Host")==os.environ["LEDGER_PUBLIC_HOST"]
         return self.headers.get("Host") in {f"127.0.0.1:{self.server.server_port}",f"localhost:{self.server.server_port}"}
 
     def auth_error(self,code):
@@ -198,6 +222,12 @@ class Handler(BaseHTTPRequestHandler):
         path=urlsplit(self.path).path
         if path in {"/icons/"+name+".png" for name in ("trips","alerts","party","cash","book","assistant","receive","pay","margin")}:
             return self.send((ROOT/path.lstrip("/")).read_bytes(),"image/png")
+        if path == "/install":
+            return self.send((ROOT/"install.html").read_bytes(), "text/html; charset=utf-8")
+        mobile_assets = {"/manifest.webmanifest": "application/manifest+json", "/sw.js": "application/javascript",
+                         "/apple-touch-icon.png": "image/png", "/app-icon-192.png": "image/png", "/app-icon-512.png": "image/png"}
+        if path in mobile_assets:
+            return self.send((ROOT/path[1:]).read_bytes(), mobile_assets[path])
         if path=="/ops-logo.png": return self.send((ROOT/"ops-logo.png").read_bytes(),"image/png")
         user=access.user(self.headers)
         if path=="/access/status":
@@ -219,7 +249,15 @@ class Handler(BaseHTTPRequestHandler):
             if r: return self.send(r[1],r[0])
         if path.startswith("/invoice/"):
             row=db.execute("SELECT id,snapshot FROM invoices WHERE id=?",(path.split("/")[-1],)).fetchone()
-            if row: return self.send(json.dumps(dict(json.loads(row["snapshot"]),id=row["id"])).encode(),"application/json")
+            if row:
+                invoice = dict(json.loads(row["snapshot"]), id=row["id"])
+                if invoice.get("signatureHash"):
+                    saved = db.execute("SELECT image FROM invoice_signatures WHERE hash=?", (invoice["signatureHash"],)).fetchone()
+                    if not saved:
+                        return self.send_error(409, "Missing invoice signature")
+                    image = saved[0]
+                    invoice["signature"] = base64.b64encode(image).decode()
+                return self.send(json.dumps(invoice).encode(),"application/json")
         if path=="/ledger.xlsx":
             params=parse_qs(urlsplit(self.path).query)
             start=params.get("from",[""])[0]
@@ -268,10 +306,13 @@ class Handler(BaseHTTPRequestHandler):
         if action not in ("access/login","access/setup") and not user: return self.auth_error(401)
         if action in ("access/create","access/disable","configure_ai") and not user["owner"]: return self.auth_error(403)
         try:
-            if self.headers.get("Content-Type")!="application/json" or self.headers.get("Origin","http://"+self.headers["Host"])!="http://"+self.headers["Host"]: raise ValueError("Invalid request.")
+            origin=("https://" if os.getenv("LEDGER_PUBLIC_HOST") else "http://")+self.headers["Host"]
+            if self.headers.get("Content-Type")!="application/json" or self.headers.get("Origin",origin)!=origin: raise ValueError("Invalid request.")
             size=int(self.headers.get("Content-Length",0))
             if size>12_000_000: raise ValueError("File too large.")
             d=json.loads(self.rfile.read(size))
+            if action == "invoice" and d.get("includeSignature") and not user["owner"]:
+                return self.auth_error(403)
             if action in ("access/login","access/setup"):
                 token=access.login(d,setup=action=="access/setup")
                 self.session_cookie=f"ops_session={token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800"

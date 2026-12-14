@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Install OPS Ledger</title><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#242622"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});</script><style>@media(display-mode:standalone){a.install-link{display:none}}html[lang=hi] .install-en,html:not([lang=hi]) .install-hi{display:none}</style>
+<style>*{box-sizing:border-box}body{margin:0;background:#242622;color:#272821;min-height:100svh;display:grid;place-items:center;font:16px/1.55 system-ui}main{width:min(92vw,430px);background:#faf8f2;border-radius:24px;padding:32px;margin:24px}img{width:84px;border-radius:20px}h1{line-height:1.15}button,a{font:inherit}button{background:#ffd17a;border:0;border-radius:9px;padding:12px 20px;font-weight:bold}a{color:#494c37}</style>
+<main><img src="/app-icon-192.png" alt=""><h1>OPS Trip Ledger</h1><div id="en"><p>Install the ledger and sign in with your existing account.</p><p><b>iPhone</b><br>Open this page in Safari. Tap Share, then Add to Home Screen. Enable Open as Web App if shown, then tap Add.</p><p><b>Android</b><br>In Chrome, open the ⋮ menu and tap Install app or Add to Home screen.</p></div>
+<div id="hi" lang="hi" hidden><p>बही इंस्टॉल करें और अपने मौजूदा खाते से साइन इन करें।</p><p><b>iPhone</b><br>Safari में शेयर खोलें और होम स्क्रीन पर जोड़ें चुनें। यदि दिखे तो वेब ऐप के रूप में खोलें चालू करें और जोड़ें दबाएँ।</p><p><b>Android</b><br>Chrome के ⋮ मेन्यू में ऐप इंस्टॉल करें या होम स्क्रीन पर जोड़ें चुनें।</p></div>
+<button id="install" hidden>Install app</button><p><a href="/">Open ledger / बही खोलें</a></p></main>
+<script>
+const hindi = localStorage.getItem('ledger-language') === 'hi';
+document.documentElement.lang = hindi ? 'hi' : 'en';
+document.querySelector('#hi').hidden = !hindi;
+document.querySelector('#en').hidden = hindi;
+const button = document.querySelector('#install');
+button.textContent = hindi ? 'ऐप इंस्टॉल करें' : 'Install app';
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  button.hidden = false;
+  button.onclick = async () => {button.hidden = true; await event.prompt();};
+});
+window.addEventListener('appinstalled', () => location.replace('/'));
+</script></html>
