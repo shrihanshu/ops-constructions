@@ -99,7 +99,27 @@ def save_image(d,i):
     if not mime or len(raw)>5_000_000: raise ValueError("Choose a PNG or JPEG under 5 MB.")
     db.execute("INSERT INTO images VALUES(NULL,?,?,?,?)",(i,d.get("label","Slip"),mime,raw))
 
+def attach_signature(snapshot):
+    if snapshot.get("signatory", "").strip().casefold() not in ("", "anurag singh"):
+        raise ValueError("The saved signature belongs to Anurag Singh.")
+    if not SIGNATURE.exists():
+        raise ValueError("The saved signature is unavailable.")
+    image = SIGNATURE.read_bytes()
+    snapshot["signatory"] = "Anurag Singh"
+    snapshot["signatureHash"] = hashlib.sha256(image).hexdigest()
+    db.execute("INSERT OR IGNORE INTO invoice_signatures VALUES(?,?)", (snapshot["signatureHash"], image))
+
 def apply(action,d):
+    if action == "sign-invoice":
+        ident = int(d["id"])
+        row = db.execute("SELECT snapshot FROM invoices WHERE id=?", (ident,)).fetchone()
+        if not row:
+            raise ValueError("Invoice not found.")
+        snapshot = json.loads(row[0])
+        if not snapshot.get("signatureHash"):
+            attach_signature(snapshot)
+            db.execute("UPDATE invoices SET snapshot=? WHERE id=?", (json.dumps(snapshot), ident))
+        return {"id": ident}
     if action == "invoice":
         ident=int(d["trip"])
         existing=db.execute("SELECT id FROM invoices WHERE trip=?", (ident,)).fetchone()
@@ -128,13 +148,7 @@ def apply(action,d):
             snapshot["gst"] = str(rate)
             snapshot["tax"] = int(rounded(Decimal(sale["sell"]) * rate / (100 + rate), "1"))
         if d.get("includeSignature"):
-            if snapshot["signatory"].casefold() != "anurag singh":
-                raise ValueError("The saved signature is for Anurag Singh. Uncheck it for a different signatory.")
-            if not SIGNATURE.exists():
-                raise ValueError("Signature unavailable. Uncheck the signature to issue without it.")
-            image = SIGNATURE.read_bytes()
-            snapshot["signatureHash"] = hashlib.sha256(image).hexdigest()
-            db.execute("INSERT OR IGNORE INTO invoice_signatures VALUES(?,?)", (snapshot["signatureHash"], image))
+            attach_signature(snapshot)
         result=db.execute("INSERT INTO invoices(trip,snapshot) VALUES(?,?)",(ident,json.dumps(snapshot)))
         return {"id":result.lastrowid}
     if action == "configure_ai": return assistant.configure(d.get("key"))
@@ -304,7 +318,7 @@ class Handler(BaseHTTPRequestHandler):
         action=self.path.strip("/")
         user=access.user(self.headers)
         if action not in ("access/login","access/setup") and not user: return self.auth_error(401)
-        if action in ("access/create","access/disable","configure_ai") and not user["owner"]: return self.auth_error(403)
+        if action in ("access/create","access/disable","configure_ai","sign-invoice") and not user["owner"]: return self.auth_error(403)
         try:
             origin=("https://" if os.getenv("LEDGER_PUBLIC_HOST") else "http://")+self.headers["Host"]
             if self.headers.get("Content-Type")!="application/json" or self.headers.get("Origin",origin)!=origin: raise ValueError("Invalid request.")
